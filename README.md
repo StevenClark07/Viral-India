@@ -47,7 +47,7 @@ Every act has 5 levels, 3-star ratings and a rival to beat: Iron Ishaan, Rope Ra
 1. Go to **Settings > Pages** in this repo.
 2. Under **Build and deployment**, set Source to **Deploy from a branch**.
 3. Pick branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute the game is live at `https://stevenclark07.github.io/viral-india/`.
+4. After a minute the game is live at `https://stevenclark07.github.io/Viral-India/`.
 
 ## Note
 
