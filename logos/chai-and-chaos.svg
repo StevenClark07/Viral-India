@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200"><defs><style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&amp;display=swap');.p{font-family:Poppins,system-ui,sans-serif}</style><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect x="20" y="20" width="160" height="160" rx="40" fill="url(#g2)"/>
+<path d="M66 86h68l-8 68c-1 6-5 9-11 9H85c-6 0-10-3-11-9z" fill="#fff"/>
+<path d="M70 112h60l-4 38c-1 5-4 7-9 7H83c-5 0-8-2-9-7z" fill="#c97b2e"/>
+<path d="M104 34l-14 22h14l-12 22" fill="none" stroke="#ffd34d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="p" x="210" y="98" font-size="60" font-weight="900" fill="#1c1233" letter-spacing="-1">Chai</text>
+<text class="p" x="372" y="98" font-size="60" font-weight="900" fill="#14b8a6">&amp;</text>
+<text class="p" x="210" y="160" font-size="60" font-weight="900" fill="#1c1233" letter-spacing="-1">Chaos</text>
+<text class="p" x="420" y="158" font-size="18" font-weight="600" fill="#6b6480">STUNTS FROM INDIA</text></svg>
