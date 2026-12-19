@@ -169,6 +169,7 @@ const SPOTS=[
  {id:'dance',x:930,y:1070,name:'Wedding Dance',tag:'Dance on the beat. Do not hurt the guests'},
  {id:'water',x:1590,y:1300,name:'Water Touch',tag:'Tap the water with your feet, stay dry'},
  {id:'park',x:270,y:1050,name:'Rooftop Run',tag:'Rooftop parkour across the village'},
+ {id:'showdown',x:820,y:300,name:'Team Showdown',tag:'Balloon race against the other teams'},
  {id:'shop',x:620,y:722,name:'Market',tag:'Buy perks that boost your reels'}
 ];
 const trees=[];
@@ -236,19 +237,24 @@ function interact(){
 function actA(){if(!M.hidden)return;if(scene==='world')interact();else game&&game.A&&game.A();}
 function actB(){if(!M.hidden)return;if(scene!=='world'&&game&&game.B)game.B();}
 
-const MAKERS={cook:()=>gCook(),dance:()=>gDance(),water:()=>gWater(),park:()=>gPark(),bike:()=>gBike(),rope:()=>gRope(),brick:()=>gBrick(),kabaddi:()=>gKabaddi()};
-const ACTS=['bike','rope','brick','kabaddi','park','water','cook','dance'];
-const NAMES={bike:'Daredevil Circus',rope:'Rope Pull',brick:'Hammer Hero',kabaddi:'Circle Kabaddi',park:'Rooftop Run',water:'Water Touch',cook:'Street Food Stall',dance:'Wedding Dance'};
-const BTN={bike:'Flex',rope:'L',brick:'Smash',kabaddi:'Chant',park:'Jump',water:'Jump',cook:'Cook',dance:'Dance'};
+const MAKERS={showdown:()=>gShow(),cook:()=>gCook(),dance:()=>gDance(),water:()=>gWater(),park:()=>gPark(),bike:()=>gBike(),rope:()=>gRope(),brick:()=>gBrick(),kabaddi:()=>gKabaddi()};
+const ACTS=['bike','rope','brick','kabaddi','park','water','cook','dance','showdown'];
+const NAMES={bike:'Daredevil Circus',rope:'Rope Pull',brick:'Hammer Hero',kabaddi:'Circle Kabaddi',park:'Rooftop Run',water:'Water Touch',cook:'Street Food Stall',dance:'Wedding Dance',showdown:'Team Showdown'};
+const BTN={bike:'Flex',rope:'L',brick:'Smash',kabaddi:'Chant',park:'Jump',water:'Jump',cook:'Cook',dance:'Dance',showdown:'L'};
 const K=(k,t)=>`<b>${isTouch?'tap '+t:'press '+k}</b>`;
 const HOW={
+ showdown:{desc:'The viral balloon race, team against team. You and a champion from another team each get a lane of balloons leading up a staircase to a podium. Pop every balloon in your lane with your stick and reach the top first.',
+  steps:[`Every balloon shows a letter. ${isTouch?'Tap <b>L</b> or <b>R</b>':'Press <b>Z</b> or <b>X</b>'} to match it and pop it.`,'The wrong one makes your stick bounce off and you lose a moment.','The balloons on the steps are bigger: they need two pokes.','Best of 3 heats, each against a different team\'s champion. Weaker teams first, Team Tiger is the fastest.','Watch out for sneaky opponents. The referee is watching, and cheaters never win.'],
+  score:'Winning 2 heats wins the showdown. Every heat you win adds 1,500 points to your team and bonus followers to your account. Accuracy makes the reel better.',
+  lvl:'Higher levels add more balloons and faster champions.',
+  up:'Win the showdown (2 of 3 heats) to reach the next level.'},
  cook:{desc:'Run the busiest street food stall at the fair. Five hungry customers, each ordering pani puri, masala dosa, vada pav or cutting chai. Every dish has 2 or 3 quick steps.',
   steps:[`Most steps are a rising meter: ${K('Space','Cook')} to start it (filling a puri, spreading batter, frying, pouring), then again to stop it inside the gold band.`,'Stop too soon and it is undercooked. Too late and it overflows or burns.',`Toss and fold steps have a sliding marker: ${K('Space','Cook')} when it is in the gold in the middle.`,'Happy customers make a better reel.'],
   score:'Gold = 2 points, green = 1, miss = 0. Your kitchen score is a percentage.',
   lvl:'Higher levels make the meters faster and the bands narrower.',
   up:'Score 78% or more to reach the next level.'},
  dance:{desc:'A wedding procession is passing and the band wants you to dance. Hit the arrows on the beat. But if you mess up, you flail around wildly and knock the guests over.',
-  steps:[`Arrows fall in four lanes. ${isTouch?'Tap the matching arrow button':'Press the matching arrow key (or WASD)'} when each one reaches the outline at the bottom.`,'A wrong button, or a missed arrow, makes you flail and knock a guest over.',`Knock over ${'4 guests at level 1, 3 after that'} and the band stops: you fail.`,'8 hits in a row turns on NAAGIN MODE (purely for style).'],
+  steps:[`Arrows fall in four lanes. ${isTouch?'Tap the matching arrow button':'Press the matching arrow key (or WASD)'} when each one reaches the outline at the bottom.`,'Pressing an arrow when nothing is there makes you flail and knock a guest over. A missed or off-beat arrow just breaks your streak.',`Knock over ${'4 guests at level 1, 3 after that'} and the band stops: you fail.`,'8 hits in a row turns on NAAGIN MODE (purely for style).'],
   score:'Perfect timing = 2, good = 1. Your score is a percentage. Failing by knocking over too many guests is a flop reel.',
   lvl:'Higher levels mean a faster beat, more arrows, half-beat notes and tighter timing.',
   up:'Score 75% or more without failing.'},
@@ -316,6 +322,8 @@ const MISSIONS=[
  {id:'p3',t:'Rooftop Run: grab 15 or more likes in one run',f:r=>r.id==='park'&&r.likes>=15},
  {id:'w2',t:'Water Touch: 3 perfect touches in one session',f:r=>r.id==='water'&&r.perf>=3},
  {id:'w3',t:'Water Touch: stay completely dry, 5 jumps out of 5',f:r=>r.id==='water'&&r.dry>=5,big:1},
+ {id:'sh1',t:'Team Showdown: win the showdown',f:r=>r.id==='showdown'&&r.won>=2},
+ {id:'sh2',t:'Team Showdown: win it without a single wrong poke',f:r=>r.id==='showdown'&&r.won>=2&&r.clean,big:1},
  {id:'c1',t:'Street Food Stall: score 70% or more',f:r=>r.id==='cook'&&r.pct>=70},
  {id:'c2',t:'Street Food Stall: 8 or more gold steps in one shift',f:r=>r.id==='cook'&&r.perf>=8,big:1},
  {id:'d1',t:'Wedding Dance: finish without knocking anyone over',f:r=>r.id==='dance'&&!r.failed&&r.pct>0&&r.bumps0,big:1},
@@ -336,8 +344,9 @@ const HANDLES=['stunt_fan_22','village_pride','reel_king_007','fair_lover_99','t
 
 /* ---------- rivals, teams, trophies ---------- */
 const RIVALS={
+ showdown:{name:'The team champions',c:'#0e7490',hi:'Three teams, three champions, one staircase covered in balloons.',win:'Fine. We will be back next fair. With longer sticks.',lose:'Cheaters never win. But neither did you.'},
  cook:{name:'Golgappa Gopal',c:'#c0392b',tu:'#f2c230',hi:'Thirty years at this stall. My pani puri has its own fan club.',win:'You cook like my mother. That is the highest compliment.',lose:'Come back when your dosa stops looking like a map.'},
- dance:{name:'Dancing Uncle Dinesh',c:'#f59e0b',beard:1,hi:'I have danced at 312 weddings. I was invited to 40 of them.',win:'Beta, you have the moves. Take my handkerchief.',lose:'Next time, warn the guests first.'},
+ dance:{name:'Dancing Uncle Dinesh',c:'#f59e0b',beard:1,hi:'I have danced at 312 weddings. I was invited to 40 of them.',win:'Kid, you have the moves. Take my handkerchief.',lose:'Next time, warn the guests first.'},
  bike:{name:'Iron Ishaan',c:'#c0392b',tu:'#f2c230',hi:'Four hundred bikes have ridden over me. I don\'t even wake up anymore.',win:'Not bad. My belly felt that from over here.',lose:'Come back when the tire marks fade.'},
  rope:{name:'Rope Rani',c:'#16a34a',long:1,hi:'I pull my brother\'s bike to school every morning. With him on it.',win:'Fine. Rematch tomorrow. Same lane.',lose:'Want me to pull you to the finish too?'},
  brick:{name:'Hammer Hira',c:'#f07c2e',long:1,hi:'Uncle Bholu says I hit like a monsoon. Beat that.',win:'The bricks liked you more. Hmph.',lose:'Uncle Bholu didn\'t even notice your swings.'},
@@ -355,12 +364,12 @@ function makeTarget(id){const L=lvl(id)-1;
 const curRT=id=>{if(nextT[id]==null)nextT[id]=makeTarget(id);return nextT[id]};
 function rivalGoal(id){const rv=RIVALS[id],t=curRT(id);
  return {bike:`${rv.name} scored ${t} of 9. Match it to win.`,brick:`${rv.name} scored ${t} of 9. Match it to win.`,water:`${rv.name} scored ${t} points. Match it to win.`,
-  rope:`${rv.name} pulls in the lane next to you. Reach the flag first.`,kabaddi:`${rv.name} is the stopper. Win 2 of 3 raids to beat him.`,park:`${rv.name} runs the same roofs. Finish with more likes than he grabs.`,cook:`${rv.name}'s kitchen score is ${t}%. Match it to win.`,dance:`${rv.name} scored ${t}%. Match it without knocking anyone over.`}[id];}
+  rope:`${rv.name} pulls in the lane next to you. Reach the flag first.`,kabaddi:`${rv.name} is the stopper. Win 2 of 3 raids to beat him.`,park:`${rv.name} runs the same roofs. Finish with more likes than he grabs.`,cook:`${rv.name}'s kitchen score is ${t}%. Match it to win.`,dance:`${rv.name} scored ${t}%. Match it without knocking anyone over.`,showdown:`Race the champions of ${TEAMS.filter(x=>x.id!==G.team).map(x=>x.name).join(', ')}. Win 2 of 3 heats.`}[id];}
 function portrait(rv,sz=60){
  const hair=rv.tu?`<ellipse cx="30" cy="20" rx="17" ry="10" fill="${rv.tu}"/>`:rv.long?`<path d="M12 30C10 10 50 10 48 30v14h-6V26H18v18h-6z" fill="#1d1410"/>`:`<path d="M13 26c0-14 34-14 34 0z" fill="#1d1410"/>`;
  return `<svg viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="${rv.c}"/><path d="M10 60c2-14 38-14 40 0z" fill="#fff" opacity=".85"/><circle cx="30" cy="30" r="15" fill="#9a6a48"/>${hair}<circle cx="24" cy="30" r="2" fill="#111"/><circle cx="36" cy="30" r="2" fill="#111"/>${rv.beard?'<path d="M18 36c4 12 20 12 24 0z" fill="#1d1410"/>':''}<path d="M24 38q6 4 12 0" stroke="#111" stroke-width="2" fill="none"/>${!rv.long&&!rv.beard?'<path d="M23 35h14" stroke="#1d1410" stroke-width="3" stroke-linecap="round"/>':''}</svg>`;
 }
-const WINF={cook:r=>r.pct>=r.rt,dance:r=>!r.failed&&r.pct>=r.rt,bike:r=>Math.round(r.q*9)>=r.rt,brick:r=>Math.round(r.q*9)>=r.rt,water:r=>r.pts>=r.rt,rope:r=>!!r.beatRival,kabaddi:r=>r.won>=2,park:r=>!!r.beatRival};
+const WINF={showdown:r=>r.won>=2,cook:r=>r.pct>=r.rt,dance:r=>!r.failed&&r.pct>=r.rt,bike:r=>Math.round(r.q*9)>=r.rt,brick:r=>Math.round(r.q*9)>=r.rt,water:r=>r.pts>=r.rt,rope:r=>!!r.beatRival,kabaddi:r=>r.won>=2,park:r=>!!r.beatRival};
 const TEAMS=[{id:'mango',name:'Team Mango',c:'#f59e0b',k:1.05},{id:'tiger',name:'Team Tiger',c:'#ea580c',k:1.12},{id:'peacock',name:'Team Peacock',c:'#0e7490',k:.97},{id:'lotus',name:'Team Lotus',c:'#db2777',k:.9}];
 const myTeam=()=>TEAMS.find(t=>t.id===G.team);
 function teamBoard(){const base=1500*(G.plays+4);return TEAMS.map((t,i)=>({...t,pts:t.id===G.team?Math.round(base*.55+(G.teamPts||0)):Math.round(base*t.k+800*Math.sin(G.plays*.9+i*2)+800)})).sort((a,b)=>b.pts-a.pts);}
@@ -373,8 +382,9 @@ function pickTeam(after){
 const starsOf=q=>q>=.9?3:q>=.6?2:q>=.3?1:0;
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const QUICK={
+ showdown:()=>[`${isTouch?'Tap L or R':'Press Z or X'} to match the letter on each balloon`,'Big balloons on the steps need two pokes','Win 2 of 3 heats for team points'],
  cook:()=>[`${isTouch?'Tap Cook':'Press Space'} to start a meter, again to stop in the gold`,'Too late = burnt or overflowing','Five customers, keep them happy'],
- dance:()=>[`${isTouch?'Tap the arrow buttons':'Press the arrow keys'} as arrows hit the line`,'Mistakes knock guests over','Too many and the band stops'],
+ dance:()=>[`${isTouch?'Tap the arrow buttons':'Press the arrow keys'} as arrows hit the line`,'Mashing random arrows knocks guests over','Too many and the band stops'],
  water:()=>[`${isTouch?'Tap Jump':'Press Space'} when the marker is on a ring`,'Dodge the fountain jet','Tap again the instant your feet hit the water'],
  bike:()=>['Watch the timing bar at the top',`${isTouch?'Tap Flex':'Press Space'} when the white line is in the yellow`,'One flex per bike, three bikes'],
  rope:()=>[`Alternate ${isTouch?'L and R':'Z and X'} fast`,'Same button twice = stumble','Reach the flag in 12 seconds'],
@@ -382,7 +392,7 @@ const QUICK={
  kabaddi:()=>['Run over, touch or shove the red stopper',`${isTouch?'Shove':'X'} to shove him away, or hit the arrow combo when grabbed`,`Keep ${isTouch?'tapping Chant':'pressing Space'} on his side to breathe`,'Break his grip and get back over the line'],
  park:()=>[`${isTouch?'Jump':'Space / Up'} over gaps, tanks and monkeys`,`${isTouch?'Slide':'X / Down'} under saris`,'Easy warm-up, then obstacles']
 };
-const MACT={b2p:'bike',b3p:'bike',r3s:'rope',r5s:'rope',k2:'kabaddi',k3:'kabaddi',h2:'brick',h3:'brick',p1:'park',p2:'park',p3:'park',w2:'water',w3:'water',c1:'cook',c2:'cook',d1:'dance',d2:'dance'};
+const MACT={b2p:'bike',b3p:'bike',r3s:'rope',r5s:'rope',k2:'kabaddi',k3:'kabaddi',h2:'brick',h3:'brick',p1:'park',p2:'park',p3:'park',w2:'water',w3:'water',sh1:'showdown',sh2:'showdown',c1:'cook',c2:'cook',d1:'dance',d2:'dance'};
 function goal(){
  if(G.sta<staCost())return{id:'chai',text:'Low stamina: get tea at the tea stall'};
  const m=(G.mis||[]).map(id=>MISSIONS.find(x=>x.id===id)).find(m=>m&&MACT[m.id]);
@@ -432,6 +442,20 @@ setInterval(()=>{
  if(beatStep%2===0&&Math.random()<.7){melIdx=clamp(melIdx+pick([-2,-1,-1,1,1,2]),0,SCALE.length-1);if(beatStep%32===30)melIdx=2;pluck(semi(SCALE[melIdx]),.04*v,beatStep%8===6?1.1:.6);}
  beatStep++;
 },170);
+/* Bollywood-style wedding track for the dance act: dhol, claps, bass and a harmonium hook */
+let NZ=null;
+function noiseHit(v,d,hp){if(!AC)return;try{if(!NZ){NZ=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const a=NZ.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+ const t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+d+.02);}catch(e){}}
+function harm(f,d,v){if(!AC)return;try{const t=AC.currentTime,g=AC.createGain(),fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ for(const m of [1,1.006,2]){const o=AC.createOscillator();o.type=m===2?'square':'sawtooth';o.frequency.value=f*m;o.connect(fl);o.start(t);o.stop(t+d+.05);}fl.connect(g);g.connect(AC.destination);}catch(e){}}
+const HOOK=[7,7,8,7,5,3,5,null, 3,1,0,1,3,null,0,null, 7,7,8,10,12,10,8,7, 5,8,7,5,3,1,0,null];
+const CHORD=[0,0,-4,-4,-2,-2,0,0];
+function filmyStep(i,step){const s=i%8,bar=Math.floor(i/8);
+ if(s===0||s===3||s===5)beep(s===0?75:95,.22,'sine',.38,-45);
+ if(s===2||s===6){beep(420,.06,'triangle',.12,-150);noiseHit(.12,.05,2500);}
+ if(s===4)noiseHit(.2,.09,1200);
+ if(s%2===0)beep(SA/2*Math.pow(2,CHORD[bar%8]/12),step*1.6,'sawtooth',.05,0);
+ if(bar>=2){const n=HOOK[(i-16)%32];if(n!=null)harm(semi(n+12),step*.95,.03);}}
 function setMusic(on){musicOn=on;try{localStorage.setItem('melaMusic',on?'on':'off')}catch(e){}mu.textContent=on?'Music on':'Music off';}
 
 function openSpot(s){
@@ -473,26 +497,27 @@ function openPhone(){
  M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{M.hidden=true;travel(b.dataset.go);});
 }
 function setPad(id){
- bB.hidden=id!=='rope'&&id!=='park'&&id!=='kabaddi';bB.textContent=id==='park'?'Slide':id==='kabaddi'?'Shove':'R';ph.hidden=id!=='world';mu.hidden=id!=='world';
+ bB.hidden=id!=='rope'&&id!=='park'&&id!=='kabaddi'&&id!=='showdown';bB.textContent=id==='park'?'Slide':id==='kabaddi'?'Shove':'R';ph.hidden=id!=='world';mu.hidden=id!=='world';
  bA.textContent=id==='world'?'Act':BTN[id];
 }
 function startGame(id){game=MAKERS[id]();game.id=id;scene='game';setPad(id);sfx.dhol();}
 const CAPS=['Do not miss this video','Real village strength','The uncles approved this','Do not try this at home. Or at the fair.','Strength of ten buffaloes','Do not show this to Mom','Part 2 tomorrow if I survive'];
 function endGame(){
  const r=game.res,id=game.id;r.rt=nextT[id];delete nextT[id];scene='world';game=null;setPad('world');
- const rv=RIVALS[id],won=WINF[id](r);r.win=won;
+ const rv=r.rv||RIVALS[id],won=WINF[id](r);r.win=won;
  r.id=id;const L=lvl(id),q=clamp(r.q,0,1),rank0=rankOf(G.fol),sp0=sponsor();
  const wasHot=G.hot===id;r.wasHot=wasHot;
  const tr=trend(id)*(wasHot?1.5:1);
  if(q>=.6)G.streak++;else G.streak=0;
  const bd=[];let fol=0,viral=false;
- if(q<.3){const lost=Math.min(G.fol,Math.round(G.fol*.04+150*L));fol=-lost;bd.push(['Flop reel: people unfollowed you',`−${fmt(lost)}`]);}
+ if(q<.3){const lost=Math.min(G.fol,Math.round(G.fol*.04+150*L));fol=-lost;if(lost>0)bd.push(['Flop reel: people unfollowed you',`−${fmt(lost)}`]);}
  else{
   let f=1200*(1+.7*(L-1))*q*q;bd.push([`Reel quality ${Math.round(q*100)}% at level ${L}`,fmt(f)]);
   f*=tr;bd.push([wasHot?'#trending act, audience interest':'Audience interest',`×${tr.toFixed(2)}`]);
   const pm=folMult();if(pm>1){f*=pm;bd.push(['Style perks',`×${pm.toFixed(2)}`]);}
   if(G.streak>1){const k=1+.1*Math.min(G.streak,5);f*=k;bd.push([`Streak of ${G.streak}`,`×${k.toFixed(1)}`]);}
   if(won){f*=1.25;bd.push([`Beat ${rv.name}`,'×1.25']);}
+  if(r.won&&id==='showdown'){const hb=600*r.won*L;f+=hb;bd.push([`Heats won: ${r.won}`,`+${fmt(hb)}`]);}
   if(q>=.75&&Math.random()<viralChance()){viral=true;f*=4;bd.push(['YOUR REEL WENT VIRAL','×4']);}
   fol=Math.round(f);
  }
@@ -501,6 +526,7 @@ function endGame(){
  if(sp0&&q>=.3){money+=sp0[2];bd.push([`${sp0[1]} sponsor fee`,`+₹${sp0[2]}`]);}
  G.fol=Math.max(0,G.fol+fol);G.money+=money;G.plays++;if(fol>0)G.teamPts=(G.teamPts||0)+fol;
  G.troph=G.troph||{};let newTroph=false;if(won&&!(G.troph[id]>=L)){G.troph[id]=L;newTroph=true;G.teamPts=(G.teamPts||0)+3000;}
+ if(r.teamBonus)G.teamPts=(G.teamPts||0)+r.teamBonus;
  if(fol>0)G.best[id]=Math.max(G.best[id]||0,fol);
  for(const a of ACTS)G.trend[a]=a===id?Math.max(.4,trend(a)-.3):Math.min(1.3,trend(a)+.12);
  if(G.plays%3===0||wasHot)G.hot=pick(ACTS.filter(a=>a!==id));
@@ -514,15 +540,97 @@ function endGame(){
  if(viral||lvUp||rank1!==rank0||r.stars===3||newTroph)confetti();
  const nr=nextRank(G.fol),cs=[0,1,2].map(()=>`<li><b>@${pick(HANDLES)}</b> ${pick(q>=.5?GOODC:BADC)}</li>`).join('');
  modal(`${viral?'<p class="viral">VIRAL!</p>':''}<p class="stars big3">${starStr(r.stars)}</p><h2>${r.title}</h2>${r.lines.map(l=>`<p>${l}</p>`).join('')}<div class="rv ${won?'won':'lost'}">${portrait(rv,52)}<div><b>${won?'You beat':'You lost to'} ${rv.name}</b><br><i>"${won?rv.win:rv.lose}"</i>${newTroph?`<br><span class="vs">New trophy: ${NAMES[id]} level ${L}. +3,000 team points</span>`:''}</div></div>
- <div class="bd">${bd.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+ ${bd.length?`<div class="bd">${bd.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`:''}
  <p class="big" style="color:${fol<0?'#dc2626':'#15803d'}">${fol<0?'−':'+'}${fmt(Math.abs(fol))} followers · +₹${fmt(money)}</p>
  ${lvUp?`<p class="up">Level up! ${NAMES[id]} is now level ${L+1}. Harder, and worth more followers.</p>`:''}
  ${done.map(m=>`<p class="up">Mission complete: ${m.t}. +${fmt(MREW(m)[0])} followers, +₹${MREW(m)[1]}</p>`).join('')}
- ${rank1!==rank0?`<p class="up">New rank: ${rank1}!</p>`:''}${myTeam()&&fol>0?`<p>+${fmt(fol)} points for <b style="color:${myTeam().c}">${myTeam().name}</b></p>`:''}
+ ${rank1!==rank0?`<p class="up">New rank: ${rank1}!</p>`:''}${r.teamBonus&&myTeam()?`<p class="up">Showdown bonus: +${fmt(r.teamBonus)} team points for ${myTeam().name}</p>`:''}${myTeam()&&fol>0?`<p>+${fmt(fol)} points for <b style="color:${myTeam().c}">${myTeam().name}</b></p>`:''}
  ${sp1&&sp1!==sp0?`<p class="up">New sponsor: ${sp1[1]} will pay you ₹${sp1[2]} for every reel.</p>`:''}
  <p class="cap">Your reel: "${pick(CAPS)}" #reels #fair</p><ul class="cm">${cs}</ul>
  <p>Rank: <b>${rank1}</b>${nr?` · ${fmt(nr[0]-G.fol)} followers to ${nr[1]}`:' · You are the legend of the fair.'}</p>`,
   [['Play again',()=>tryStart(id)],['Back to the fair',()=>{}]]);
+}
+
+/* ---------- minigame: team showdown (balloon race) ---------- */
+const CHAMPS={mango:{name:'Mango Meena',long:1,hi:'Team Mango has never lost a balloon race. Never. Please do not check.'},tiger:{name:'Tiger Tarun',beard:1,hi:'I trained by popping bubble wrap for six months.'},peacock:{name:'Peacock Pooja',long:1,hi:'Pretty feathers, sharp stick.'},lotus:{name:'Lotus Lalit',hi:'Calm like a lotus. Fast like a lotus that is late for a bus.'}};
+function gShow(){
+ const L=lvl('showdown')-1,NF=14+3*L,NS=5,N=NF+NS,KEYS=isTouch?['L','R']:['Z','X'];
+ const mine=myTeam()||TEAMS[0],opp=TEAMS.filter(t=>t.id!==mine.id).sort((a,b)=>a.k-b.k);
+ const SPX=46,X0=170,STW=56,STH=20,G1=228,G2=410,STH0=0;
+ const bx=i=>i<NF?X0+i*SPX:X0+NF*SPX+20+(i-NF)*STW,S0=bx(NF)-STW/2;
+ const hAt=x=>x<S0?0:Math.min(NS,Math.floor((x-S0)/STW)+1)*STH,FIN=bx(N-1)+70;
+ const o={heat:0,ph:'intro',t:0,tt:0,won:0,lost:0,log:[],ps:[],done:false,res:null,miss:0,hits:0,msg:'',mT:0,mc:'#23303a',banner:'',cam:0};
+ let lane,me,cpu;
+ function racer(){return{i:0,x:bx(0)-34,stun:0,poke:0,fin:false,hp:lane.map(b=>b.hp)};}
+ function startHeat(){
+  lane=[];for(let i=0;i<N;i++)lane.push({k:Math.random()<.5?0:1,hp:i>=NF?2:1});
+  me=racer();cpu=racer();const op=opp[o.heat];
+  Object.assign(cpu,{team:op,ch:CHAMPS[op.id],cd:.5,rate:(2.6+.35*L+.25*o.heat)*op.k,cheat:Math.random()<.35+.15*o.heat,cheatT:0,caught:0});
+  o.ph='intro';o.t=0;o.msg='';}
+ const popSfx=()=>beep(600+Math.random()*300,.07,'square',.05,-450);
+ function hit(r,y,c){const b=lane[r.i];r.hp[r.i]--;if(r.hp[r.i]>0){sfx.tap();return;}
+  popSfx();burst(o.ps,bx(r.i),y-(r.i>=NF?hAt(bx(r.i))+30:24),12,[c,'#fff',c],200);r.i++;if(r.i>=N)r.fin=true;}
+ function endHeat(win){if(o.ph!=='race')return;o.ph='end';o.t=0;const gap=Math.abs(me.i-cpu.i);
+  if(win){o.won++;sfx.cheer();o.banner=`You win heat ${o.heat+1}!`;}else{o.lost++;sfx.oof();o.banner=`${cpu.ch.name} wins heat ${o.heat+1}`;}
+  o.log.push(`Heat ${o.heat+1} vs ${cpu.ch.name} (${cpu.team.name}): ${win?'won':'lost'}${gap?` by ${gap} balloon${gap>1?'s':''}`:' by a whisker'}${cpu.caught?', and they got caught cheating':''}`);}
+ function poke(k){if(o.done||o.ph!=='race'||me.fin||me.stun>0)return;me.poke=.12;
+  if(lane[me.i].k!==k){me.stun=.4;o.miss++;sfx.oof();o.msg='Wrong side! The stick bounced off.';o.mT=.8;o.mc='#dc2626';return;}
+  o.hits++;hit(me,G2,mine.c);if(me.fin)endHeat(true);}
+ o.A=()=>poke(0);o.B=()=>poke(1);o.next=()=>me.fin?null:lane[me.i].k;
+ function finish(){o.done=true;const acc=o.hits/Math.max(1,o.hits+o.miss),champ=o.won>=2;
+  const q=champ?.7+.3*acc:o.won===1?.35+.2*acc:.12+.15*acc,last=cpu.ch;
+  o.res={title:champ?`${mine.name} takes the showdown!`:o.won?'So close. The other teams celebrate.':'Swept. Your team has questions.',lines:[...o.log,`Accuracy ${Math.round(acc*100)}%.`],q,up:champ,won:o.won,clean:o.miss===0,money:25+35*o.won,teamBonus:o.won*1500,
+   rv:{name:last.name,c:cpu.team.c,long:last.long,beard:last.beard,win:'Fine. We will be back next fair. With longer sticks.',lose:'Cheaters never win. But neither did you.'}};}
+ startHeat();
+ function moveR(r,dt){const tx=r.fin?FIN:bx(r.i)-34;r.x+=(tx-r.x)*Math.min(1,dt*12);r.stun=Math.max(0,r.stun-dt);r.poke=Math.max(0,r.poke-dt);}
+ o.update=dt=>{o.tt+=dt;o.t+=dt;particles(o.ps,dt);o.mT=Math.max(0,o.mT-dt);moveR(me,dt);moveR(cpu,dt);
+  o.cam+=(clamp(me.x-260,0,FIN+110-800)-o.cam)*Math.min(1,dt*6);
+  if(o.done)return;
+  if(o.ph==='intro'){if(o.t>2.6){o.ph='race';o.t=0;sfx.dhol();}return;}
+  if(o.ph==='end'){if(o.t>2.2){if(o.won>=2||o.lost>=2||o.heat>=2)finish();else{o.heat++;startHeat();}}return;}
+  if(cpu.cheatT>0){cpu.cheatT-=dt;if(cpu.cheatT<=0){cpu.i=cpu.skipFrom;cpu.stun=1.6;cpu.caught=1;o.msg='CHEATER NEVER WINS! Back you go.';o.mT=2;o.mc='#dc2626';beep(1800,.35,'square',.06);}return;}
+  if(cpu.stun>0||cpu.fin)return;
+  cpu.cd-=dt;if(cpu.cd>0)return;
+  if(cpu.cheat&&!cpu.caught&&cpu.i>NF*.35&&cpu.i<NF-4){cpu.skipFrom=cpu.i;cpu.i+=3;cpu.cheatT=.9;cpu.cheat=false;o.msg=`${cpu.ch.name} is sneaking past balloons...`;o.mT=.9;o.mc='#b45309';return;}
+  cpu.cd=rnd(.75,1.3)/cpu.rate;cpu.poke=.12;
+  if(Math.random()<.07){cpu.stun=.4;return;}
+  hit(cpu,G1,cpu.team.c);if(cpu.fin)endHeat(false);
+ };
+ function balloon(g,x,y,c,r,lab){g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y+r);g.lineTo(x,y+r+10);g.stroke();
+  g.fillStyle=c;g.beginPath();g.ellipse(x,y,r*.9,r,0,0,7);g.fill();g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x-r*.35,y-r*.4,r*.22,r*.32,-.5,0,7);g.fill();
+  if(lab)smallText(g,lab,x,y+6,'#fff',r>18?18:16);}
+ function laneDraw(g,r,gy,c,isMe,who){
+  g.fillStyle='#3b4652';g.fillRect(-20,gy,S0+20,16);
+  for(let j=0;j<NS;j++){const sx=S0+j*STW,h=(j+1)*STH;g.fillStyle=j%2?'#c08a55':'#b07a48';g.fillRect(sx,gy-h,FIN+60-sx,h);g.fillStyle='#8a5a32';g.fillRect(sx,gy-h,FIN+60-sx,4);}
+  const top=gy-NS*STH;g.fillStyle=who.c;rr(g,FIN-26,top-34,60,34,6);g.fill();smallText(g,'1',FIN+4,top-10,'#fff',20);
+  if(!r.fin){g.fillStyle='#ffd34d';g.beginPath();g.moveTo(FIN+4,top-64);g.lineTo(FIN-8,top-44);g.lineTo(FIN+16,top-44);g.fill();}
+  for(let i=r.i;i<N;i++){const x=bx(i),big=i>=NF,y=gy-(big?hAt(x)+34:22);if(x-o.cam<-40||x-o.cam>840)continue;balloon(g,x,y,c,big?(r.hp[i]>1?22:17):17,isMe&&i<r.i+4?KEYS[lane[i].k]:null);}
+  const px=r.x,py=gy-hAt(px),stick=r.poke>0?34:22;
+  g.strokeStyle='#6b4a2a';g.lineWidth=4;g.beginPath();g.moveTo(px+10,py-48);g.lineTo(px+10+stick,py-26);g.stroke();
+  person(g,px,py,{s:.85,shirt:isMe?'#f2c230':who.c,scarf:isMe?mine.c:null,pants:'#3d5a8a',hair:'#1d1410',beard:!isMe&&who.ch&&who.ch.beard?'#1d1410':null,step:Math.sin(px*.2)*6,rot:r.stun>0?-.25:.08,hands:[[10,-48],[12,-50]]});
+  smallText(g,isMe?'You':who.ch.name,px,py-110,isMe?'#23303a':who.c,15);
+ }
+ o.draw=g=>{
+  g.fillStyle='#fdf1dc';g.fillRect(0,0,800,450);
+  g.save();g.translate(-o.cam*.4,0);for(let i=0;i<12;i++){const x=i*170;g.fillStyle=TEAMS[i%4].c;g.globalAlpha=.25;g.fillRect(x+20,30,60,90);g.globalAlpha=1;}g.restore();
+  g.fillStyle='#e9dcc4';g.fillRect(0,G1+16,800,G2-G1-16);g.fillStyle='#d9c9ab';g.fillRect(0,G2+16,800,40);
+  g.save();g.translate(-o.cam,0);
+  laneDraw(g,cpu,G1,cpu.team.c,false,cpu.team&&{c:cpu.team.c,ch:cpu.ch});
+  laneDraw(g,me,G2,mine.c,true,{c:mine.c});
+  drawParts(g,o.ps);
+  g.restore();
+  if(cpu.x-o.cam>800)smallText(g,`${cpu.ch.name} ▶ ${Math.max(0,cpu.i-me.i)} ahead`,780,G1-120,cpu.team.c,16,'right');
+  smallText(g,`Level ${L+1} · Heat ${o.heat+1} of 3`,20,34,'#23303a',18,'left');
+  smallText(g,`You ${o.won} – ${o.lost} Them`,780,34,'#23303a',18,'right');
+  bar(g,250,20,300,14,me.i/N,mine.c);bar(g,250,38,300,10,cpu.i/N,cpu.team.c);
+  if(o.ph==='intro'){bigText(g,`${mine.name} vs ${cpu.team.name}`,400,170,'#f97316',36);smallText(g,`"${cpu.ch.hi}"`,400,205,'#23303a',16);const n=3-Math.floor(o.t/.75);bigText(g,n>0?String(n):'GO!',400,290,'#fff',64);}
+  if(o.ph==='race'&&o.t<.6)bigText(g,'GO!',400,290,'#fff',64);
+  if(o.ph==='end')bigText(g,o.banner,400,180,o.banner.startsWith('You')?'#16a34a':'#dc2626',40);
+  if(o.mT>0)bigText(g,o.msg,400,135,o.mc==='#dc2626'?'#ffd34d':'#fff',o.msg.startsWith('CHEATER')?34:24);
+  if(me.stun>0)smallText(g,'Stunned!',me.x-o.cam,G2-130,'#dc2626',16);
+  smallText(g,isTouch?'Tap L or R to match the balloon':'Press Z or X to match the letter on the balloon',400,444,'#23303a',15);
+ };
+ return o;
 }
 
 /* ---------- side-view drawing helpers ---------- */
@@ -1028,7 +1136,7 @@ function gCook(){
   g.strokeStyle='#ff8a00';g.lineWidth=2;g.beginPath();g.moveTo(40,112);g.quadraticCurveTo(400,140,760,112);g.stroke();for(let k=0;k<20;k++){g.fillStyle=k%2?'#ff8a00':'#ffd34d';g.beginPath();g.arc(40+k*38,114+Math.sin(k/19*Math.PI)*20,5,0,7);g.fill();}
   const c=cust[Math.min(o.oi,cust.length-1)],cx=o.ph==='arrive'?620+Math.max(0,.6-o.t)*300:620;
   if(!o.done){person(g,cx,330,{s:1.5,flip:true,shirt:c.c,skin:c.sk,turban:c.tu,pants:'#36486b'});
-   const d=DISH[orders[o.oi]];g.fillStyle='#fff';rr(g,cx-90,150,180,44,12);g.fill();g.beginPath();g.moveTo(cx-10,194);g.lineTo(cx,206);g.lineTo(cx+10,194);g.fill();smallText(g,o.ph==='serve'?(o.mood>=.8?'Wah! Delicious!':o.mood>=.5?'Hmm, okay.':'Bhaiya... no.'):`One ${d.name}, please!`,cx,178,'#23303a',16);}
+   const d=DISH[orders[o.oi]];g.fillStyle='#fff';rr(g,cx-112,118,224,44,12);g.fill();g.beginPath();g.moveTo(cx-10,162);g.lineTo(cx,172);g.lineTo(cx+10,162);g.fill();smallText(g,o.ph==='serve'?(o.mood>=.8?'Wow! Delicious!':o.mood>=.5?'Hmm, okay.':'Brother... no.'):`One ${d.name}, please!`,cx,146,'#23303a',16);}
   g.fillStyle='#8a5a34';g.fillRect(0,320,800,130);g.fillStyle='#6b4423';g.fillRect(0,320,800,12);
   g.fillStyle='#2a2a2a';g.beginPath();g.ellipse(300,345,120,30,0,0,7);g.fill();g.fillStyle='#444';g.beginPath();g.ellipse(300,340,108,24,0,0,7);g.fill();
   if(!o.done&&o.ph!=='arrive'){const st=step()||['fill',''],k=st[0],dish=orders[o.oi],v=o.ph==='run'||o.ph==='result'?o.v:0;
@@ -1038,7 +1146,7 @@ function gCook(){
    else{g.fillStyle='rgba(255,255,255,.6)';rr(g,280,250,44,70,6);g.fill();g.fillStyle='#b5773a';const fl=o.si===0?v:o.center;g.fillRect(284,316-62*Math.min(1,fl),36,62*Math.min(1,fl));if(o.si===1&&o.ph!=='ready'){g.fillStyle='#fff6e0';g.fillRect(284,316-62*o.center-8*v,36,8*v+2);g.strokeStyle='#b5773a';g.lineWidth=4;g.beginPath();g.moveTo(302,240);g.lineTo(302,240-160*v);g.stroke();}}
    if(k!=='swing'){g.fillStyle='rgba(35,48,58,.85)';rr(g,470,170,36,140,18);g.fill();g.fillStyle='#2bb673';g.fillRect(474,174+132*(1-o.center-GH),28,132*2*GH);g.fillStyle='#ffd34d';g.fillRect(474,174+132*(1-o.center-PH),28,132*2*PH);g.fillStyle='#fff';g.fillRect(466,174+132*(1-Math.min(1,v))-3,44,6);}
    else{g.fillStyle='rgba(35,48,58,.85)';rr(g,150,380,300,24,12);g.fill();g.fillStyle='#2bb673';g.fillRect(300-150*GH*3,382,300*GH*3,20);g.fillStyle='#ffd34d';g.fillRect(300-150*PH*3,382,300*PH*3,20);g.fillStyle='#fff';g.fillRect(300+o.sw*150-3,376,6,32);}
-   smallText(g,`${DISH[dish].name}: ${st[1]}`,400,150,'#23303a',20);
+   smallText(g,`${DISH[dish].name}: ${st[1]}`,270,150,'#23303a',20);
    smallText(g,o.ph==='ready'?(isTouch?'Tap Cook to start, tap again to stop in the gold':'Press Space to start, again to stop in the gold'):o.ph==='run'?(k==='swing'?'Tap when the marker hits the gold':'Stop it in the gold!'):'',400,434,'#fff8e6',17);}
   if(o.ph==='result'){bigText(g,o.msg,400,240,o.mc,34);}
   drawParts(g,o.ps);
@@ -1050,7 +1158,7 @@ function gCook(){
 
 /* ---------- minigame: wedding dance ---------- */
 function gDance(){
- const L=lvl('dance')-1,RT=curRT('dance'),BPM=92+8*L,BEAT=60/BPM,TRAVEL=Math.max(1.15,1.7-.12*L),MAXB=L===0?4:3,PW=Math.max(.045,.07-.005*L),GWd=Math.max(.09,.13-.008*L);
+ const L=lvl('dance')-1,RT=curRT('dance'),BPM=92+8*L,BEAT=60/BPM,TRAVEL=Math.max(1.15,1.7-.12*L),MAXB=L===0?4:3,PW=Math.max(.075,.11-.007*L),GWd=Math.max(.16,.24-.016*L);
  const notes=[];let t=2.2;const N=30+4*L;
  for(let i=0;i<N;i++){notes.push({t,lane:Math.floor(Math.random()*4),j:null});t+=BEAT*(L>=2&&Math.random()<.25?.5:1)*(Math.random()<.15?2:1);}
  const END=t+1.5,HIT=390,TOP=60,LX=[560,620,680,740],ANG=[Math.PI,-Math.PI/2,Math.PI/2,0];
@@ -1063,15 +1171,16 @@ function gDance(){
   o.res=o.failed?{title:'You injured the crowd!',lines:['The band stopped playing. The guests have formed a safety circle around you.',`Score ${pct}% before the chaos. Guests knocked over: ${o.bumps}.`],q:Math.min(.25,o.pts/o.max),up:false,pct,failed:true,money:5}
   :{title:pct>=90?'Star of the wedding!':pct>=60?'The uncles are impressed':'Enthusiastic, at least',lines:[`Score ${pct}%. Best streak ${o.bestStreak}. Guests knocked over: ${o.bumps}.`],bumps0:o.bumps===0,q:o.pts/o.max,up:pct>=75,pct,streak:o.bestStreak,money:Math.round(o.pts*2+10)};}
  o.dir=d=>{if(o.done)return;let best=null,bd=1;for(const n of notes)if(n.j===null&&n.lane===d){const e=Math.abs(n.t-o.t);if(e<bd){bd=e;best=n;}}
-  if(!best||bd>GWd+.04){bump();return;}
-  if(bd>GWd){best.j='miss';bump();return;}
+  if(!best||bd>GWd+.04){let near=false;for(const n of notes)if(n.j===null&&Math.abs(n.t-o.t)<.45)near=true;
+   if(near){o.streak=0;o.naag=false;o.msg='Wrong arrow!';o.mT=.6;o.mc='#b45309';return;}bump();return;}
+  if(bd>GWd){best.j='miss';o.streak=0;o.naag=false;o.msg='Off beat!';o.mT=.6;o.mc='#b45309';return;}
   const perf=bd<PW;best.j=perf?'p':'g';o.streak++;o.bestStreak=Math.max(o.bestStreak,o.streak);if(o.streak>=8)o.naag=true;
   o.pts+=(perf?2:1)*(o.naag?1:1);if(o.naag&&perf)o.pts=Math.min(o.max,o.pts+0);
   o.pose=d;o.poseT=.3;bol(perf?'dha':'na',1.2);if(perf)burst(o.ps,LX[d],HIT,8,['#ffd34d','#fff'],140);};
- o.A=()=>{};
+ o.A=()=>{};o.notes=notes;
  o.update=dt=>{if(o.done){particles(o.ps,dt);return;}o.t+=dt;o.poseT-=dt;o.flail=Math.max(0,o.flail-dt);o.mT-=dt;particles(o.ps,dt);
-  const b=Math.floor((o.t-2.2)/BEAT);if(b>o.lastBeat&&o.t>0){o.lastBeat=b;bol(b%4===0?'dha':b%2?'ti':'na',.8);if(b%8===4)pluck(semi(pick([0,4,7,9,12])),.035,.5);}
-  for(const n of notes)if(n.j===null&&o.t-n.t>GWd){n.j='miss';bump();if(o.done)return;}
+  const b=Math.floor((o.t-.4)/(BEAT/2));if(b>o.lastBeat&&o.t>.4){o.lastBeat=b;filmyStep(b,BEAT/2);}
+  for(const n of notes)if(n.j===null&&o.t-n.t>GWd){n.j='miss';o.streak=0;o.naag=false;o.msg='Missed a beat';o.mT=.6;o.mc='#b45309';}
   if(o.t>END)finish();
  };
  o.draw=g=>{

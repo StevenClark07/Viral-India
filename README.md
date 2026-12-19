@@ -24,6 +24,7 @@ Progress is saved automatically in your browser.
 | Move | WASD or arrow keys | Drag the on-screen joystick |
 | Interact / act / confirm | E, Space, Enter (also Z or J) | **Act** button |
 | Secondary action (e.g. Shove in kabaddi) | X (also K) | **R** button |
+| Pop balloons (Team Showdown) | Z or X to match the letter | **L** or **R** button |
 | Arrow combos (Wedding Dance, kabaddi) | Arrow keys or WASD | Arrow buttons |
 | Open Phone | P or Tab | **Phone** button |
 | Toggle music | M | **Music** button |
@@ -32,7 +33,7 @@ Each act explains its own controls on its card before you start.
 
 ## The acts
 
-There are eight acts.
+There are nine acts.
 
 | Act | What you do |
 | --- | --- |
@@ -43,9 +44,10 @@ There are eight acts.
 | **Rooftop Run** | A parkour race across the rooftops, dodging water tanks, monkeys and clotheslines. |
 | **Water Touch** | Leap off the fountain curb, tap the water with your feet and land back dry. |
 | **Street Food Stall** | Serve five hungry customers pani puri, masala dosa, vada pav and cutting chai, nailing each cooking step. |
-| **Wedding Dance** | Hit the arrows on the beat for a passing wedding band. Miss and you flail into the guests. |
+| **Wedding Dance** | Hit the arrows on the beat for a passing wedding band. Press an arrow when nothing is there and you flail into the guests. Higher levels bring a faster beat and half-beat notes. |
+| **Team Showdown** | The viral balloon race, team against team. Pop every balloon in your lane by matching its letter (Z or X), climb the staircase and reach the podium first. Best of 3 heats against the other teams' champions. |
 
-Every act has 5 levels, 3-star ratings and a rival to beat: Iron Ishaan, Rope Rani, Hammer Hira, Big Balwant, Rooftop Raju and Splashless Simran, Golgappa Gopal and Dancing Uncle Dinesh.
+Every act has 5 levels, 3-star ratings and a rival to beat: Iron Ishaan, Rope Rani, Hammer Hira, Big Balwant, Rooftop Raju and Splashless Simran, Golgappa Gopal and Dancing Uncle Dinesh. In Team Showdown you face the champions of the other teams (Mango, Tiger, Peacock and Lotus).
 
 ## Turning on GitHub Pages
 
