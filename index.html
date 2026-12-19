@@ -114,7 +114,7 @@ addEventListener('keydown',e=>{
  if(!M.hidden){if(k==='enter'||k===' '||k==='e'){const b=M.querySelector('.row button');b&&b.click();}return;}
  if(['e',' ','enter','z','j'].includes(k))actA();
  if(['x','k'].includes(k))actB();
- if(scene==='game'&&game&&game.dir&&(game.id==='dance'||(game.id==='kabaddi'&&game.st==='grab'))){const D={arrowleft:0,a:0,arrowup:1,w:1,arrowright:2,d:2,arrowdown:3,s:3}[k];if(D!=null)game.dir(D);}
+ if(scene==='game'&&game&&game.dir&&(game.id==='dance'||(game.id==='cook'&&game.useDir)||(game.id==='kabaddi'&&game.st==='grab'))){const D={arrowleft:0,a:0,arrowup:1,w:1,arrowright:2,d:2,arrowdown:3,s:3}[k];if(D!=null)game.dir(D);}
  if(scene==='game'&&game&&game.id==='park'){if(k==='w'||k==='arrowup')actA();if(k==='s'||k==='arrowdown')actB();}
  if(k==='m')setMusic(!musicOn);
  if(k==='p'||k==='tab'){e.preventDefault();openPhone();}
@@ -165,7 +165,7 @@ const SPOTS=[
  {id:'brick',x:470,y:370,name:'Hammer Hero',tag:'Smash bricks on Uncle Bholu\'s chest'},
  {id:'kabaddi',x:650,y:1110,name:'Circle Kabaddi',tag:'One raid, one stopper, one breath'},
  {id:'chai',x:1180,y:700,name:'Tea stall',tag:'Tea, ₹10, full stamina'},
- {id:'cook',x:1330,y:714,name:'Street Food Stall',tag:'Cook pani puri, dosa, vada pav and chai'},
+ {id:'cook',x:1330,y:714,name:'Street Food Stall',tag:'Flying chai, dosa toss and a pani puri rush'},
  {id:'dance',x:930,y:1070,name:'Wedding Dance',tag:'Dance on the beat. Do not hurt the guests'},
  {id:'water',x:1590,y:1300,name:'Water Touch',tag:'Tap the water with your feet, stay dry'},
  {id:'park',x:270,y:1050,name:'Rooftop Run',tag:'Rooftop parkour across the village'},
@@ -248,11 +248,11 @@ const HOW={
   score:'Winning 2 heats wins the showdown. Every heat you win adds 1,500 points to your team and bonus followers to your account. Accuracy makes the reel better.',
   lvl:'Higher levels add more balloons and faster champions.',
   up:'Win the showdown (2 of 3 heats) to reach the next level.'},
- cook:{desc:'Run the busiest street food stall at the fair. Five hungry customers, each ordering pani puri, masala dosa, vada pav or cutting chai. Every dish has 2 or 3 quick steps.',
-  steps:[`Most steps are a rising meter: ${K('Space','Cook')} to start it (filling a puri, spreading batter, frying, pouring), then again to stop it inside the gold band.`,'Stop too soon and it is undercooked. Too late and it overflows or burns.',`Toss and fold steps have a sliding marker: ${K('Space','Cook')} when it is in the gold in the middle.`,'Happy customers make a better reel.'],
-  score:'Gold = 2 points, green = 1, miss = 0. Your kitchen score is a percentage.',
-  lvl:'Higher levels make the meters faster and the bands narrower.',
-  up:'Score 78% or more to reach the next level.'},
+ cook:{desc:'Become the street food showman of the fair. Three stations, three different tricks, straight out of the viral food reels.',
+  steps:[`Flying Chai: the tea is poured from high up and the stream swings around. Move the glass under it (${isTouch?'stick':'arrow keys or A/D'}), ${K('Space','Cook')} to start pouring and again to stop at the red line. The longer you pour, the higher the kettle goes: more style, more swing.`,`Dosa Toss: ${K('Space','Cook')} to flip the dosa through the air onto the waiter's plate as he walks past the shadow. It takes a moment to land, so throw early. Stack them up.`,`Pani Puri Rush: hungry hands reach in from four sides. ${isTouch?'Tap the matching arrow':'Press the matching arrow key'} to drop a puri in each bowl before the hand gives up. Red hands are full: leave them alone.`],
+  score:'Each station scores up to 100%. Your showman score is the average. Perfect high pours and bullseye dosas count as perfect moves.',
+  lvl:'Higher levels swing the chai more, speed up the waiter and bring hands faster.',
+  up:'Score 75% or more to reach the next level.'},
  dance:{desc:'A wedding procession is passing and the band wants you to dance. Hit the arrows on the beat. But if you mess up, you flail around wildly and knock the guests over.',
   steps:[`Arrows fall in four lanes. ${isTouch?'Tap the matching arrow button':'Press the matching arrow key (or WASD)'} when each one reaches the outline at the bottom.`,'Pressing an arrow when nothing is there makes you flail and knock a guest over. A missed or off-beat arrow just breaks your streak.',`Knock over ${'4 guests at level 1, 3 after that'} and the band stops: you fail.`,'8 hits in a row turns on NAAGIN MODE (purely for style).'],
   score:'Perfect timing = 2, good = 1. Your score is a percentage. Failing by knocking over too many guests is a flop reel.',
@@ -325,7 +325,7 @@ const MISSIONS=[
  {id:'sh1',t:'Team Showdown: win the showdown',f:r=>r.id==='showdown'&&r.won>=2},
  {id:'sh2',t:'Team Showdown: win it without a single wrong poke',f:r=>r.id==='showdown'&&r.won>=2&&r.clean,big:1},
  {id:'c1',t:'Street Food Stall: score 70% or more',f:r=>r.id==='cook'&&r.pct>=70},
- {id:'c2',t:'Street Food Stall: 8 or more gold steps in one shift',f:r=>r.id==='cook'&&r.perf>=8,big:1},
+ {id:'c2',t:'Street Food Stall: 5 or more perfect moves in one shift',f:r=>r.id==='cook'&&r.perf>=5,big:1},
  {id:'d1',t:'Wedding Dance: finish without knocking anyone over',f:r=>r.id==='dance'&&!r.failed&&r.pct>0&&r.bumps0,big:1},
  {id:'d2',t:'Wedding Dance: reach a 10-note streak',f:r=>r.id==='dance'&&r.streak>=10},
  {id:'rv3',t:'Beat 3 different rivals',f:()=>Object.keys(G.troph||{}).length>=3,big:1},
@@ -364,7 +364,7 @@ function makeTarget(id){const L=lvl(id)-1;
 const curRT=id=>{if(nextT[id]==null)nextT[id]=makeTarget(id);return nextT[id]};
 function rivalGoal(id){const rv=RIVALS[id],t=curRT(id);
  return {bike:`${rv.name} scored ${t} of 9. Match it to win.`,brick:`${rv.name} scored ${t} of 9. Match it to win.`,water:`${rv.name} scored ${t} points. Match it to win.`,
-  rope:`${rv.name} pulls in the lane next to you. Reach the flag first.`,kabaddi:`${rv.name} is the stopper. Win 2 of 3 raids to beat him.`,park:`${rv.name} runs the same roofs. Finish with more likes than he grabs.`,cook:`${rv.name}'s kitchen score is ${t}%. Match it to win.`,dance:`${rv.name} scored ${t}%. Match it without knocking anyone over.`,showdown:`Race the champions of ${TEAMS.filter(x=>x.id!==G.team).map(x=>x.name).join(', ')}. Win 2 of 3 heats.`}[id];}
+  rope:`${rv.name} pulls in the lane next to you. Reach the flag first.`,kabaddi:`${rv.name} is the stopper. Win 2 of 3 raids to beat him.`,park:`${rv.name} runs the same roofs. Finish with more likes than he grabs.`,cook:`${rv.name}'s showman score is ${t}%. Match it to win.`,dance:`${rv.name} scored ${t}%. Match it without knocking anyone over.`,showdown:`Race the champions of ${TEAMS.filter(x=>x.id!==G.team).map(x=>x.name).join(', ')}. Win 2 of 3 heats.`}[id];}
 function portrait(rv,sz=60){
  const hair=rv.tu?`<ellipse cx="30" cy="20" rx="17" ry="10" fill="${rv.tu}"/>`:rv.long?`<path d="M12 30C10 10 50 10 48 30v14h-6V26H18v18h-6z" fill="#1d1410"/>`:`<path d="M13 26c0-14 34-14 34 0z" fill="#1d1410"/>`;
  return `<svg viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="${rv.c}"/><path d="M10 60c2-14 38-14 40 0z" fill="#fff" opacity=".85"/><circle cx="30" cy="30" r="15" fill="#9a6a48"/>${hair}<circle cx="24" cy="30" r="2" fill="#111"/><circle cx="36" cy="30" r="2" fill="#111"/>${rv.beard?'<path d="M18 36c4 12 20 12 24 0z" fill="#1d1410"/>':''}<path d="M24 38q6 4 12 0" stroke="#111" stroke-width="2" fill="none"/>${!rv.long&&!rv.beard?'<path d="M23 35h14" stroke="#1d1410" stroke-width="3" stroke-linecap="round"/>':''}</svg>`;
@@ -383,7 +383,7 @@ const starsOf=q=>q>=.9?3:q>=.6?2:q>=.3?1:0;
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const QUICK={
  showdown:()=>[`${isTouch?'Tap L or R':'Press Z or X'} to match the letter on each balloon`,'Big balloons on the steps need two pokes','Win 2 of 3 heats for team points'],
- cook:()=>[`${isTouch?'Tap Cook':'Press Space'} to start a meter, again to stop in the gold`,'Too late = burnt or overflowing','Five customers, keep them happy'],
+ cook:()=>['Flying Chai: catch the swinging stream, stop at the line','Dosa Toss: throw it onto the moving plate','Pani Puri Rush: serve every hand, skip the red ones'],
  dance:()=>[`${isTouch?'Tap the arrow buttons':'Press the arrow keys'} as arrows hit the line`,'Mashing random arrows knocks guests over','Too many and the band stops'],
  water:()=>[`${isTouch?'Tap Jump':'Press Space'} when the marker is on a ring`,'Dodge the fountain jet','Tap again the instant your feet hit the water'],
  bike:()=>['Watch the timing bar at the top',`${isTouch?'Tap Flex':'Press Space'} when the white line is in the yellow`,'One flex per bike, three bikes'],
@@ -1133,57 +1133,113 @@ function gWater(){
 
 /* ---------- minigame: street food stall ---------- */
 function gCook(){
- const L=lvl('cook')-1,RT=curRT('cook'),SPD=.6+.1*L,PH=Math.max(.025,.05-.006*L),GH=Math.max(.07,.13-.012*L);
- const DISH={
-  pani:{name:'Pani puri',steps:[['fill','Fill puri 1'],['fill','Fill puri 2'],['fill','Fill puri 3']]},
-  dosa:{name:'Masala dosa',steps:[['spread','Spread the batter'],['cook','Crisp it golden'],['swing','Fold it in half']]},
-  vada:{name:'Vada pav',steps:[['cook','Fry the vada'],['swing','Toss it into the pav']]},
-  chai:{name:'Cutting chai',steps:[['fill','Pour the chai'],['pull','Pull it high for froth']]}
+ const L=lvl('cook')-1,RT=curRT('cook');
+ const STN=[
+  {id:'chai',name:'Flying Chai',how:isTouch?'Drag the stick to move the glass. Tap Cook to pour, tap again to stop at the line.':'Move the glass with the arrow keys or A/D. Space starts the pour, Space again stops it at the line.',tip:'The longer you pour, the higher the kettle goes. Higher looks cooler, but the stream swings more.'},
+  {id:'dosa',name:'Dosa Toss',how:isTouch?'Tap Cook to toss the dosa onto the waiter\'s plate.':'Press Space to toss the dosa onto the waiter\'s plate.',tip:'The dosa takes a moment to fly, so throw before he reaches the shadow. The stack gets wobbly.'},
+  {id:'puri',name:'Pani Puri Rush',how:isTouch?'Tap the arrow button that matches each hand holding out a bowl.':'Press the arrow key that matches each hand holding out a bowl.',tip:'Red hands mean "I am full!" Do not serve them.'}];
+ const o={st:0,ph:'intro',t:0,tt:0,scores:[],perf:0,ps:[],msg:'',mT:0,mc:'#16a34a',done:false,res:null,useDir:false,log:[]};
+ const say=(m,c,t=1)=>{o.msg=m;o.mc=c;o.mT=t;};
+ /* chai */
+ const CH={cups:3,ci:0,cupX:400,pour:false,h:0,fill:0,spill:0,pt:0,res:0,wait:0,kx:400};
+ const SWAY=1+.18*L;
+ function streamX(){return CH.kx+Math.sin(o.tt*2.2)*(10+55*CH.h)*SWAY+Math.sin(o.tt*1.3+1)*15*CH.h;}
+ function endCup(why){CH.pour=false;const f=CH.fill,fs=f>1.04?0:clamp(1-Math.abs(f-.88)/.22,0,1),sc=clamp(fs*(.55+.45*CH.h)-CH.spill*.25,0,1);
+  if(f>1.04)say('Overflow! Chai on the customer\'s shoes.','#dc2626');else if(Math.abs(f-.88)<.05&&CH.h>.55){o.perf++;say('Perfect pour from way up high!','#16a34a');sfx.cheer();}else if(fs>.6)say(CH.h>.5?'Stylish!':'Good pour, but pour from higher for style','#d97706');else say(why||(f<.6?'Half empty glass. He is not impressed.':'Too much!'),'#dc2626');
+  CH.res+=sc;CH.ci++;CH.wait=1.1;if(sc<.3)sfx.oof();else sfx.tap();}
+ /* dosa */
+ const DO={n:6,i:0,fly:null,stack:0,wx:560,wv:1,res:0,wait:0,pause:0,LX:600,FT:.75};
+ const plateHW=()=>Math.max(20,44-4*DO.stack-3*L);
+ /* puri */
+ const PU={T:Math.max(16,20-L),t:0,slots:[null,null,null,null],spawn:.6,served:0,missed:0,wrong:0,normal:0};
+ function startStation(){o.ph='intro';o.t=0;o.useDir=STN[o.st].id==='puri';}
+ function endStation(sc,line){o.scores.push(clamp(sc,0,1));o.log.push(line);o.ph='stdone';o.t=0;o.useDir=false;}
+ o.A=()=>{if(o.done)return;if(o.ph==='intro'){if(o.t>.6){o.ph='play';o.t=0;}return;}if(o.ph!=='play')return;const id=STN[o.st].id;
+  if(id==='chai'){if(CH.wait>0)return;if(!CH.pour){CH.pour=true;CH.h=0;CH.fill=0;CH.spill=0;CH.pt=0;sfx.tap();}else endCup();}
+  else if(id==='dosa'){if(DO.fly||DO.wait>0)return;DO.fly={t:0};sfx.tap();}};
+ o.dir=d=>{if(o.done||o.ph!=='play'||STN[o.st].id!=='puri')return;const s=PU.slots[d];
+  if(!s){PU.wrong++;say('Nobody there!','#b45309',.6);sfx.oof();return;}
+  if(s.full){PU.wrong++;PU.slots[d]=null;say('He said he was full! Now he is upset.','#dc2626',.9);sfx.oof();return;}
+  PU.served++;burst(o.ps,HP[d][0],HP[d][1],10,['#6bbf59','#e0a95a','#fff'],180);beep(700+PU.served*15,.06,'triangle',.06);PU.slots[d]={done:.35,d};};
+ const HP=[[240,280],[400,165],[560,280],[400,380]];
+ startStation();
+ o.update=dt=>{o.tt+=dt;o.t+=dt;particles(o.ps,dt);o.mT-=dt;if(o.done)return;
+  if(o.ph==='intro'){if(o.t>3.2){o.ph='play';o.t=0;}return;}
+  if(o.ph==='stdone'){if(o.t>1.6){o.st++;if(o.st>=STN.length)finish();else startStation();}return;}
+  const id=STN[o.st].id;
+  if(id==='chai'){CH.kx=400+Math.sin(o.tt*.6)*80;const v=moveVec();CH.cupX=clamp(CH.cupX+v.x*330*dt,120,680);
+   if(CH.wait>0){CH.wait-=dt;if(CH.wait<=0&&CH.ci>=CH.cups)endStation(CH.res/CH.cups,`Flying Chai ${Math.round(100*CH.res/CH.cups)}%`);return;}
+   if(CH.pour){CH.pt+=dt;CH.h=Math.min(1,CH.h+dt*.32);const sx=streamX();if(Math.abs(sx-CH.cupX)<24){CH.fill+=dt*.34;}else{CH.spill+=dt;if(Math.random()<.5)o.ps.push({x:sx,y:372,vx:rnd(-90,90),vy:rnd(-160,-60),l:.5,s:5,c:'#b5773a'});}
+    if(CH.fill>1.08)endCup();else if(CH.pt>9)endCup('Too slow, the customer left.');}}
+  else if(id==='dosa'){
+   if(DO.pause>0)DO.pause-=dt;else{const sp=(120+40*L+25*DO.stack)*(1+.4*Math.sin(o.tt*1.3));DO.wx+=DO.wv*sp*dt;if(DO.wx>750){DO.wx=750;DO.wv=-1;}if(DO.wx<430){DO.wx=430;DO.wv=1;}if(Math.random()<dt*.35)DO.pause=rnd(.2,.6);}
+   if(DO.wait>0){DO.wait-=dt;if(DO.wait<=0&&DO.i>=DO.n)endStation(DO.res/DO.n,`Dosa Toss ${Math.round(100*DO.res/DO.n)}%`);}
+   if(DO.fly){DO.fly.t+=dt;if(DO.fly.t>=DO.FT){const off=Math.abs(DO.LX-DO.wx),hw=plateHW();DO.fly=null;DO.i++;DO.wait=.5;
+     if(off<10){DO.stack++;DO.res+=1;o.perf++;say('Bullseye! Right on the stack!','#16a34a');sfx.cheer();}
+     else if(off<hw){DO.stack++;DO.res+=.65;say('Caught it!','#d97706');sfx.tap();}
+     else{say(pick(['Dosa on the floor! A cow is very happy.','Missed! The waiter just shrugs.','Splat. Five-second rule?']),'#dc2626');sfx.oof();burst(o.ps,DO.LX,400,14,['#e9b45a','#c98a2a'],160);}}}}
+  else{PU.t+=dt;PU.spawn-=dt;
+   for(let i=0;i<4;i++){const s=PU.slots[i];if(!s)continue;if(s.done!=null){s.done-=dt;if(s.done<=0)PU.slots[i]=null;continue;}s.t+=dt;if(s.t>=s.life){PU.slots[i]=null;if(!s.full){PU.missed++;say('Too slow! That hand gave up.','#b45309',.6);}}}
+   if(PU.spawn<=0&&PU.t<PU.T-1){const free=[0,1,2,3].filter(i=>!PU.slots[i]);if(free.length){const full=Math.random()<.16+.02*L;PU.slots[pick(free)]={t:0,life:Math.max(1.05,1.9-.12*L),full};if(!full)PU.normal++;}PU.spawn=Math.max(.38,.85-.06*L-PU.t*.012)*rnd(.7,1.2);}
+   if(PU.t>=PU.T&&PU.slots.every(s=>!s||s.done!=null)){const tot=PU.served+PU.missed;endStation(tot?PU.served/tot-PU.wrong*.06:0,`Pani Puri Rush: ${PU.served} served, ${PU.missed} missed`);}}
  };
- const keys=Object.keys(DISH),orders=Array.from({length:5},()=>pick(keys));
- const cust=orders.map(()=>({c:pick(SHIRTS),sk:pick(SKINS),tu:Math.random()<.3?pick(['#e8475f','#f2c230','#ff8a00']):null}));
- const o={oi:0,si:0,ph:'arrive',t:0,v:0,sw:0,swd:1,pts:0,max:0,perfect:0,log:[],msg:'',mc:'',tt:0,ps:[],done:false,res:null,mood:0,dishPts:0,center:.75};
- const step=()=>DISH[orders[o.oi]].steps[o.si];
- function judge(ok,perf,msg){o.max+=2;const g=perf?2:ok?1:0;o.pts+=g;o.dishPts+=g;if(perf)o.perfect++;o.msg=msg||(perf?'Perfect!':ok?'Good':'Oops!');o.mc=perf?'#16a34a':ok?'#d97706':'#dc2626';o.ph='result';o.t=0;sfx[perf?'cheer':ok?'tap':'oof']();if(perf)burst(o.ps,300,300,14,['#ffd34d','#fff'],200);}
- function startStep(){o.v=0;o.center=rnd(.66,.82);o.ph=step()[0]==='swing'?'run':'ready';o.sw=rnd(-1,1);o.swd=Math.random()<.5?1:-1;}
- o.A=()=>{if(o.done)return;const k=step()&&step()[0];
-  if(o.ph==='ready'){o.ph='run';o.v=0;sfx.tap();return;}
-  if(o.ph==='run'){if(k==='swing'){const d=Math.abs(o.sw);judge(d<GH*3,d<PH*3,d<PH*3?'Bullseye!':d<GH*3?'Close enough':'Missed! Splat on the counter.');}
-   else{const d=Math.abs(o.v-o.center);judge(d<GH,d<PH,d<PH?'Perfect!':d<GH?'Good':(o.v<o.center?'Too soon!':'Too much!'));}}
- };
- o.update=dt=>{o.tt+=dt;particles(o.ps,dt);if(o.done)return;o.t+=dt;
-  if(o.ph==='arrive'){if(o.t>.9){o.si=0;o.dishPts=0;startStep();}}
-  else if(o.ph==='run'){const k=step()[0];if(k==='swing'){o.sw+=o.swd*dt*(1.4+.3*L);if(o.sw>1){o.sw=1;o.swd=-1;}if(o.sw<-1){o.sw=-1;o.swd=1;}}
-   else{o.v+=dt*SPD*(k==='cook'?.8:1);if(o.v>1.02)judge(false,false,k==='cook'?'Burnt! Charcoal flavour.':k==='spread'?'Batter everywhere!':'Overflow! Splash on the customer.');}}
-  else if(o.ph==='result'){if(o.t>.75){o.si++;if(o.si>=DISH[orders[o.oi]].steps.length){o.ph='serve';o.t=0;const n=DISH[orders[o.oi]].steps.length;o.mood=o.dishPts/(2*n);o.log.push(`${DISH[orders[o.oi]].name} ${o.mood>=.8?'(loved it)':o.mood>=.5?'(fine)':'(complained)'}`);if(o.mood>=.8)sfx.cheer();}else startStep();}}
-  else if(o.ph==='serve'){if(o.t>1.1){o.oi++;if(o.oi>=orders.length){o.done=true;const pct=Math.round(100*o.pts/o.max);o.res={title:pct>=90?'Street food legend!':pct>=65?'The queue keeps growing':pct>=35?'Edible, mostly':'The health inspector is on his way',lines:[`Served: ${o.log.join(', ')}.`,`Kitchen score ${pct}%.`],q:o.pts/o.max,up:pct>=78,pct,perf:o.perfect,money:Math.round(o.pts*3+20)};}else{o.ph='arrive';o.t=0;}}}
- };
- o.draw=g=>{
-  g.fillStyle='#ffe2b8';g.fillRect(0,0,800,450);
+ function finish(){o.done=true;const avg=o.scores.reduce((a,b)=>a+b,0)/o.scores.length,pct=Math.round(100*avg);
+  o.res={title:pct>=90?'Street food superstar!':pct>=65?'The queue keeps growing':pct>=35?'Edible, mostly':'The health inspector is on his way',lines:[o.log.join(' · '),`Showman score ${pct}%. Perfect moves: ${o.perf}.`],q:avg,up:pct>=75,pct,perf:o.perf,money:Math.round(avg*90+20)};}
+ function bg(g){g.fillStyle='#ffe2b8';g.fillRect(0,0,800,450);
   for(let i=0;i<10;i++){g.fillStyle=i%2?'#e8475f':'#fff6e0';g.beginPath();g.moveTo(i*80,0);g.lineTo(i*80+80,0);g.lineTo(i*80+80,40);g.quadraticCurveTo(i*80+40,62,i*80,40);g.fill();}
-  g.font="800 26px 'Baloo 2',sans-serif";g.textAlign='center';g.fillStyle='#c0392b';g.fillText('BHAIRONPUR STREET FOOD',400,100);
-  g.strokeStyle='#ff8a00';g.lineWidth=2;g.beginPath();g.moveTo(40,112);g.quadraticCurveTo(400,140,760,112);g.stroke();for(let k=0;k<20;k++){g.fillStyle=k%2?'#ff8a00':'#ffd34d';g.beginPath();g.arc(40+k*38,114+Math.sin(k/19*Math.PI)*20,5,0,7);g.fill();}
-  const c=cust[Math.min(o.oi,cust.length-1)],cx=o.ph==='arrive'?620+Math.max(0,.6-o.t)*300:620;
-  if(!o.done){person(g,cx,330,{s:1.5,flip:true,shirt:c.c,skin:c.sk,turban:c.tu,pants:'#36486b'});
-   const d=DISH[orders[o.oi]];g.fillStyle='#fff';rr(g,cx-112,118,224,44,12);g.fill();g.beginPath();g.moveTo(cx-10,162);g.lineTo(cx,172);g.lineTo(cx+10,162);g.fill();smallText(g,o.ph==='serve'?(o.mood>=.8?'Wow! Delicious!':o.mood>=.5?'Hmm, okay.':'Brother... no.'):`One ${d.name}, please!`,cx,146,'#23303a',16);}
-  g.fillStyle='#8a5a34';g.fillRect(0,320,800,130);g.fillStyle='#6b4423';g.fillRect(0,320,800,12);
-  g.fillStyle='#2a2a2a';g.beginPath();g.ellipse(300,345,120,30,0,0,7);g.fill();g.fillStyle='#444';g.beginPath();g.ellipse(300,340,108,24,0,0,7);g.fill();
-  if(!o.done&&o.ph!=='arrive'){const st=step()||['fill',''],k=st[0],dish=orders[o.oi],v=o.ph==='run'||o.ph==='result'?o.v:0;
-   if(dish==='pani'){for(let i=0;i<3;i++){const px=230+i*70,py=312;g.fillStyle='#e0a95a';g.beginPath();g.arc(px,py,26,0,7);g.fill();const lvl2=i<o.si?o.center:i===o.si?v:0;if(lvl2>0){g.save();g.beginPath();g.arc(px,py,22,0,7);g.clip();g.fillStyle='#6bbf59';g.fillRect(px-22,py+22-44*Math.min(1,lvl2),44,44);g.restore();}if(i===o.si){g.strokeStyle='#fff';g.setLineDash([4,3]);g.beginPath();g.moveTo(px-24,py+22-44*o.center);g.lineTo(px+24,py+22-44*o.center);g.stroke();g.setLineDash([]);}}}
-   else if(dish==='dosa'){const r=o.si===0?100*v:100*o.center;g.fillStyle=o.si>=1?`rgb(${240-80*(o.si===1?v:o.center)},${220-110*(o.si===1?v:o.center)},${170-140*(o.si===1?v:o.center)})`:'#f3ead2';g.beginPath();g.ellipse(300,340,Math.max(2,r),Math.max(1,r*.22),0,0,7);g.fill();if(o.si===0){g.strokeStyle='#fff';g.setLineDash([5,4]);g.beginPath();g.ellipse(300,340,100*o.center,22*o.center,0,0,7);g.stroke();g.setLineDash([]);}}
-   else if(dish==='vada'){const cv=o.si===0?v:o.center;g.fillStyle=`rgb(${230-90*cv},${200-120*cv},${90-60*cv})`;const vx=o.si===1?300+o.sw*150:300,vy=o.si===1?300-Math.abs(Math.sin(o.tt*4))*20:330;g.beginPath();g.arc(vx,vy,20,0,7);g.fill();g.fillStyle='#e8b86a';rr(g,262,286-20,76,22,10);g.fill();if(o.si===1){g.fillStyle='#d9a458';rr(g,262,300,76,18,8);g.fill();}}
-   else{g.fillStyle='rgba(255,255,255,.6)';rr(g,280,250,44,70,6);g.fill();g.fillStyle='#b5773a';const fl=o.si===0?v:o.center;g.fillRect(284,316-62*Math.min(1,fl),36,62*Math.min(1,fl));if(o.si===1&&o.ph!=='ready'){g.fillStyle='#fff6e0';g.fillRect(284,316-62*o.center-8*v,36,8*v+2);g.strokeStyle='#b5773a';g.lineWidth=4;g.beginPath();g.moveTo(302,240);g.lineTo(302,240-160*v);g.stroke();}}
-   if(k!=='swing'){g.fillStyle='rgba(35,48,58,.85)';rr(g,470,170,36,140,18);g.fill();g.fillStyle='#2bb673';g.fillRect(474,174+132*(1-o.center-GH),28,132*2*GH);g.fillStyle='#ffd34d';g.fillRect(474,174+132*(1-o.center-PH),28,132*2*PH);g.fillStyle='#fff';g.fillRect(466,174+132*(1-Math.min(1,v))-3,44,6);}
-   else{g.fillStyle='rgba(35,48,58,.85)';rr(g,150,380,300,24,12);g.fill();g.fillStyle='#2bb673';g.fillRect(300-150*GH*3,382,300*GH*3,20);g.fillStyle='#ffd34d';g.fillRect(300-150*PH*3,382,300*PH*3,20);g.fillStyle='#fff';g.fillRect(300+o.sw*150-3,376,6,32);}
-   smallText(g,`${DISH[dish].name}: ${st[1]}`,270,150,'#23303a',20);
-   smallText(g,o.ph==='ready'?(isTouch?'Tap Cook to start, tap again to stop in the gold':'Press Space to start, again to stop in the gold'):o.ph==='run'?(k==='swing'?'Tap when the marker hits the gold':'Stop it in the gold!'):'',400,434,'#fff8e6',17);}
-  if(o.ph==='result'){bigText(g,o.msg,400,240,o.mc,34);}
+  for(let k=0;k<20;k++){g.fillStyle=k%2?'#ff8a00':'#ffd34d';g.beginPath();g.arc(40+k*38,72+Math.sin(k/19*Math.PI)*14,5,0,7);g.fill();}}
+ function counter(g,y=390){g.fillStyle='#8a5a34';g.fillRect(0,y,800,450-y);g.fillStyle='#6b4423';g.fillRect(0,y,800,10);}
+ function hand(g,x,y,ang,full,t){g.save();g.translate(x,y);g.rotate(ang);g.scale(1.5,1.5);g.fillStyle=full?'#b91c1c':'#1d4ed8';rr(g,-140,-12,80,24,8);g.fill();g.fillStyle=full?'#e8475f':'#2f8cff';rr(g,-70,-11,52,22,8);g.fill();
+  g.fillStyle='#c98a5e';g.beginPath();g.ellipse(-10,0,14,12,0,0,7);g.fill();
+  if(full){for(let f=0;f<4;f++){g.beginPath();g.ellipse(8,-9+f*6,9,3,0,0,7);g.fill();}g.restore();return;}
+  g.fillStyle='#f4f4f4';g.beginPath();g.ellipse(8,0,16,9,0,0,7);g.fill();g.fillStyle='#d9d0c0';g.beginPath();g.ellipse(8,-2,12,5,0,0,7);g.fill();g.restore();}
+ o.draw=g=>{bg(g);if(o.done){return;}const S=STN[o.st],id=S.id;
+  if(id==='chai'){counter(g);const ky=200-CH.h*110,sx=streamX();
+   g.fillStyle='#c98a2a';g.beginPath();g.ellipse(CH.kx-30,ky,34,26,0,0,7);g.fill();g.fillStyle='#a86d1c';g.fillRect(CH.kx-48,ky-34,36,10);g.strokeStyle='#a86d1c';g.lineWidth=6;g.beginPath();g.moveTo(CH.kx-6,ky+4);g.lineTo(CH.kx+12,ky-8);g.stroke();
+   g.strokeStyle='#8d5a3a';g.lineWidth=9;g.beginPath();g.moveTo(CH.kx-60,ky-10);g.lineTo(CH.kx-90,ky-60);g.stroke();
+   if(CH.pour){g.strokeStyle='#b5773a';g.lineWidth=5;g.beginPath();g.moveTo(CH.kx+12,ky-6);g.quadraticCurveTo((CH.kx+sx)/2+Math.sin(o.tt*5)*10,(ky+372)/2,sx,372);g.stroke();}
+   const cx=CH.cupX;g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.moveTo(cx-22,330);g.lineTo(cx+22,330);g.lineTo(cx+17,390);g.lineTo(cx-17,390);g.fill();
+   const f=Math.min(1.08,CH.pour||CH.wait>0?CH.fill:0);g.fillStyle='#b5773a';const fy=390-60*Math.min(1,f);g.fillRect(cx-19+ (390-fy)*.07,fy,38-(390-fy)*.14,390-fy);if(f>.2){g.fillStyle='#f3e0c0';g.fillRect(cx-19+(390-fy)*.07,fy,38-(390-fy)*.14,4);}
+   g.strokeStyle='#dc2626';g.lineWidth=2;g.setLineDash([4,3]);g.beginPath();g.moveTo(cx-26,390-60*.88);g.lineTo(cx+26,390-60*.88);g.stroke();g.setLineDash([]);
+   smallText(g,'Height',40,170,'#23303a',15);bar(g,24,180,32,10,1,'#23303a');g.fillStyle='rgba(35,48,58,.85)';rr(g,26,190,28,150,12);g.fill();g.fillStyle='#f97316';const hh=146*CH.h;rr(g,28,338-hh,24,hh,10);g.fill();
+   smallText(g,`Glass ${Math.min(CH.cups,CH.ci+1)} of ${CH.cups}`,400,120,'#23303a',20);
+   if(!CH.pour&&CH.wait<=0)smallText(g,isTouch?'Tap Cook to start pouring':'Press Space to start pouring',400,430,'#fff8e6',17);
+   if(CH.pour)smallText(g,isTouch?'Keep the glass under the stream. Tap Cook at the red line':'Keep the glass under the stream. Space at the red line',400,430,'#fff8e6',17);}
+  else if(id==='dosa'){counter(g,360);
+   g.fillStyle='#2a2a2a';g.beginPath();g.ellipse(170,368,95,20,0,0,7);g.fill();g.fillStyle='#444';g.beginPath();g.ellipse(170,364,84,15,0,0,7);g.fill();
+   if(!DO.fly&&DO.i<DO.n){g.fillStyle='#e9b45a';g.beginPath();g.ellipse(170,360,70,10,0,0,7);g.fill();}
+   person(g,110,360,{s:1.3,shirt:'#fff6e0',scarf:'#f97316',pants:'#36486b',hands:[[18,-50],[20,-44]]});
+   g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(DO.LX,352,30,6,0,0,7);g.fill();
+   const wx=DO.wx;person(g,wx,360,{s:1.3,flip:DO.wv<0,shirt:'#fff',pants:'#23303a',hands:[[-14,-82],[14,-82]],step:Math.sin(o.tt*10)*(DO.pause>0?0:6)});
+   const py=250,hw=plateHW();g.fillStyle='#e6e6e6';g.beginPath();g.ellipse(wx,py,hw+8,7,0,0,7);g.fill();
+   for(let k=0;k<DO.stack;k++){const wob=Math.sin(o.tt*6+k)*k*.8;g.fillStyle=k%2?'#d9a04a':'#e9b45a';rr(g,wx-hw+wob,py-8-k*7,hw*2,7,3);g.fill();}
+   if(DO.fly){const p=DO.fly.t/DO.FT,x=170+(DO.LX-170)*p,y=350+(py-8-DO.stack*7-350)*p-Math.sin(p*Math.PI)*170;g.save();g.translate(x,y);g.rotate(p*Math.PI*4);g.fillStyle='#e9b45a';g.beginPath();g.ellipse(0,0,44,9,0,0,7);g.fill();g.fillStyle='#c98a2a';g.fillRect(-20,-2,40,4);g.restore();}
+   smallText(g,`Dosa ${Math.min(DO.n,DO.i+1)} of ${DO.n} · Stack ${DO.stack}`,400,120,'#23303a',20);
+   smallText(g,isTouch?'Tap Cook to toss. Aim for the plate as it crosses the shadow':'Space to toss. Aim for the plate as it crosses the shadow',400,430,'#fff8e6',17);}
+  else{for(let k=0;k<16;k++){const x=30+k*50,y=150+(k%2)*14+Math.abs(Math.sin(o.tt*4+k))*4;if(x>300&&x<500)continue;g.fillStyle=VIB[k%VIB.length];g.beginPath();g.ellipse(x,y+40,22,26,0,0,7);g.fill();g.fillStyle=SKINS[k%4];g.beginPath();g.arc(x,y,15,0,7);g.fill();g.fillStyle='#1d1410';g.beginPath();g.arc(x,y-3,15,Math.PI,0);g.fill();}
+   counter(g,410);
+   g.fillStyle='#e8475f';rr(g,320,215,160,110,16);g.fill();g.fillStyle='#fff6e0';rr(g,330,225,140,90,12);g.fill();
+   for(let k=0;k<9;k++){g.fillStyle='#e0a95a';g.beginPath();g.arc(352+(k%3)*48,248+Math.floor(k/3)*24,11,0,7);g.fill();}
+   smallText(g,'PANI PURI',400,210,'#c0392b',18);
+   const ang=[0,Math.PI/2,Math.PI,-Math.PI/2],from=[[120,280],[400,40],[680,280],[400,500]],AR=['◀','▲','▶','▼'];
+   for(let i=0;i<4;i++){const s=PU.slots[i];if(!s)continue;const p=s.done!=null?clamp(s.done/.35,0,1):Math.min(1,s.t/.18)*(s.t>s.life-.2?(s.life-s.t)/.2:1);
+    const [fx,fy]=from[i],[tx,ty]=HP[i],x=fx+(tx-fx)*p,y=fy+(ty-fy)*p;hand(g,x,y,ang[i],s.full,s.t);
+    if(s.done==null){const bx2=x+(i%2?50:0),by2=y-(i%2?0:48);g.fillStyle=s.full?'#dc2626':'#23303a';g.beginPath();g.arc(bx2,by2,17,0,7);g.fill();smallText(g,s.full?'FULL':AR[i],bx2,by2+6,'#fff',s.full?12:17);
+     g.strokeStyle='#ffd34d';g.lineWidth=4;g.beginPath();g.arc(x,y,36,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-s.t/s.life));g.stroke();}}
+   smallText(g,`${Math.max(0,PU.T-PU.t).toFixed(1)}s · Served ${PU.served}`,400,120,'#23303a',20);}
   drawParts(g,o.ps);
-  smallText(g,`Level ${L+1} · Order ${Math.min(5,o.oi+1)} of 5`,20,30,'#23303a',20,'left');
-  smallText(g,`Kitchen ${o.max?Math.round(100*o.pts/o.max):0}%`,780,30,'#23303a',20,'right');smallText(g,`${RIVALS.cook.name}: ${RT}%`,780,54,'#c0392b',17,'right');
+  smallText(g,`Level ${L+1} · Station ${o.st+1} of 3: ${S.name}`,20,30,'#23303a',20,'left');
+  smallText(g,`${RIVALS.cook.name}: ${RT}%`,780,30,'#c0392b',17,'right');
+  if(o.scores.length)smallText(g,`So far ${Math.round(100*o.scores.reduce((a,b)=>a+b,0)/o.scores.length)}%`,780,54,'#23303a',16,'right');
+  if(o.ph==='intro'){g.fillStyle='rgba(255,250,240,.95)';rr(g,150,130,500,190,18);g.fill();g.strokeStyle='#f97316';g.lineWidth=3;g.stroke();bigText(g,S.name,400,180,'#f97316',38);
+   g.font="600 17px 'Poppins',sans-serif";g.fillStyle='#23303a';g.textAlign='center';wrapT(g,S.how,400,220,440,22);g.fillStyle='#6b4423';wrapT(g,S.tip,400,272,440,20);
+   const n=Math.ceil(3.2-o.t);smallText(g,`Starting in ${n}`,400,312,'#23303a',15);}
+  if(o.ph==='stdone')bigText(g,`${S.name}: ${Math.round(100*o.scores[o.scores.length-1])}%`,400,220,'#16a34a',36);
+  if(o.mT>0&&o.ph==='play')bigText(g,o.msg,400,id==='puri'?440:160,o.mc==='#16a34a'?'#7ee0a1':o.mc==='#dc2626'?'#ffd34d':'#fff',24);
  };
  return o;
 }
+function wrapT(g,t,x,y,w,lh){const ws=t.split(' ');let line='',yy=y;for(const wd of ws){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>w&&line){g.fillText(line,x,yy);line=wd;yy+=lh;}else line=tt;}if(line)g.fillText(line,x,yy);}
 
 /* ---------- minigame: wedding dance ---------- */
 function gDance(){
@@ -1351,7 +1407,7 @@ function loop(now){
  for(const t of toasts)t.life-=dt;while(toasts.length&&toasts[0].life<=0)toasts.shift();
  if(M.hidden){if(scene==='world')updWorld(dt);else if(game){game.update(dt);if(game.done&&game.res&&(game.endT=(game.endT||0)+dt)>1.1)endGame();}}
  if(scene==='world'||!game)drawWorld();else drawGame();
- drawJoy();updJuice(dt);drawJuice();arrowsEl.classList.toggle('on',isTouch&&scene==='game'&&!!game&&(game.id==='dance'||(game.id==='kabaddi'&&game.st==='grab')));
+ drawJoy();updJuice(dt);drawJuice();arrowsEl.classList.toggle('on',isTouch&&scene==='game'&&!!game&&(game.id==='dance'||(game.id==='cook'&&game.useDir)||(game.id==='kabaddi'&&game.st==='grab')));
  requestAnimationFrame(loop);
 }
 function start(d){
