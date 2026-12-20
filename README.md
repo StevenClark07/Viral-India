@@ -47,7 +47,7 @@ There are ten acts.
 | **Street Food Stall** | Be the street food showman across three stations: Flying Chai (pour from high and catch the swinging stream), Dosa Toss (flip dosas onto a passing waiter's plate) and Pani Puri Rush (feed the hungry hands with the arrow keys). |
 | **Wedding Dance** | Hit the arrows on the beat for a passing wedding band. Dance to its own Bollywood track. Press an arrow when nothing is there and you flail into the guests. |
 | **Team Showdown** | The viral balloon race, team against team. Pop every balloon in your lane by matching its letter (Z or X), climb the staircase and reach the podium first. Best of 3 heats against the other teams' champions. |
-| **Rickshaw Rush** | Drive a passenger across town in your auto-rickshaw through traffic with zero rules. Weave between lanes, dodge oncoming cars, cows and goats, and deliver them before they lose their mind. |
+| **Rickshaw Rush** | Drive a passenger across town in your auto-rickshaw through traffic with zero rules. It's tough: weave between lanes, dodge oncoming cars, cows and goats, and deliver them before they lose their mind. |
 
 Every act has 5 levels plus extra-hard Legend levels, 3-star ratings and a rival to beat: Iron Ishaan, Rope Rani, Hammer Hira, Big Balwant, Rooftop Raju and Splashless Simran, Golgappa Gopal and Dancing Uncle Dinesh. In Team Showdown you face the champions of the other teams (Mango, Tiger, Peacock and Lotus).
 
