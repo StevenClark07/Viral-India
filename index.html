@@ -168,11 +168,11 @@ const SPOTS=[
  {id:'brick',x:470,y:370,name:'Hammer Hero',tag:'Smash bricks on Uncle Bholu\'s chest'},
  {id:'kabaddi',x:650,y:1110,name:'Circle Kabaddi',tag:'One raid, one stopper, one breath'},
  {id:'chai',x:1180,y:700,name:'Tea stall',tag:'Tea, ₹10, full stamina'},
- {id:'cook',x:1330,y:714,name:'Street Food Stall',tag:'Flying chai, dosa toss and a pani puri rush'},
+ {id:'cook',x:1385,y:714,name:'Street Food Stall',tag:'Flying chai, dosa toss and a pani puri rush'},
  {id:'dance',x:930,y:1070,name:'Wedding Dance',tag:'Dance on the beat. Do not hurt the guests'},
  {id:'water',x:1590,y:1300,name:'Water Touch',tag:'Tap the water with your feet, stay dry'},
  {id:'park',x:270,y:1050,name:'Rooftop Run',tag:'Rooftop parkour across the village'},
- {id:'drive',x:1500,y:745,name:'Rickshaw Rush',tag:'Drive a passenger across town. No rules.'},
+ {id:'drive',x:1600,y:745,name:'Rickshaw Rush',tag:'Drive a passenger across town. No rules.'},
  {id:'showdown',x:820,y:300,name:'Team Showdown',tag:'Balloon race against the other teams'},
  {id:'shop',x:620,y:722,name:'Market',tag:'Buy perks that boost your reels'}
 ];
@@ -193,22 +193,35 @@ const poles=[[1460,470],[1740,470],[1780,640],[2020,640],[1130,740],[1250,740],[
 const strands=[[0,1],[1,2],[2,3],[4,5],[6,7],[8,9]];
 const COWS=[],NPCS=[];
 const SKINS=['#8d5a3a','#a8714d','#6e4429','#b9825a'],SHIRTS=['#f2c230','#e8475f','#3aa0d8','#f07c2e','#0e9f8f','#2bb673','#ffffff','#f26fb0'];
-for(let i=0;i<7;i++){let x,y;do{x=sr()*WW;y=sr()*WH}while(!freeAt(x,y,10));COWS.push({x,y,a:sr()*7,t:0,c:i%3?'#f1ece2':'#8b6a4e'});}
-for(let i=0;i<16;i++){let x,y;do{x=sr()*WW;y=sr()*WH}while(!freeAt(x,y,10));NPCS.push({x,y,a:sr()*7,t:0,sh:SHIRTS[i%8],sk:SKINS[i%4],tu:i%4===0?pick(['#e8475f','#f2c230','#ff8a00']):null});}
+for(let i=0;i<7;i++){let x,y;do{x=sr()*WW;y=sr()*WH}while(!freeAt(x,y,10)||trees.some(t=>Math.hypot(t.x-x,t.y-y)<t.r+18));COWS.push({x,y,a:sr()*7,t:0,c:i%3?'#f1ece2':'#8b6a4e'});}
+for(let i=0;i<16;i++){let x,y;do{x=sr()*WW;y=sr()*WH}while(!freeAt(x,y,10)||trees.some(t=>Math.hypot(t.x-x,t.y-y)<t.r+18));NPCS.push({x,y,a:sr()*7,t:0,sh:SHIRTS[i%8],sk:SKINS[i%4],tu:i%4===0?pick(['#e8475f','#f2c230','#ff8a00']):null});}
 const crowds=[];
 function ring(cx,cy,r,n,a0=0,a1=Math.PI*2){for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n+sr()*.05;crowds.push({x:cx+Math.cos(a)*(r+sr()*12),y:cy+Math.sin(a)*(r+sr()*12),sh:SHIRTS[Math.floor(sr()*8)],sk:SKINS[Math.floor(sr()*4)],tu:sr()<.2?'#f2c230':null,ph:sr()*7})}}
 ring(kab.x,kab.y,kab.r+26,46,-1.2,4.3);ring(1900,600,90,18,-2.6,.4);ring(kiln.x+140,kiln.y+20,70,9,-1,1.5);
 
+const PROPS=[[1550,722,22,14],[1650,722,22,14],[1182,676,34,26],[621,695,40,22],[1842,663,26,26]];
 function solidHit(x,y,r,noVeh){
+ for(const [px,py,hx,hy] of PROPS)if(Math.abs(x-px)<hx+r&&Math.abs(y-py)<hy+r)return true;
  if(!noVeh&&vehHit(x,y,r))return true;
  if(x<r||y<r||x>WW-r||y>WH-r)return true;
  for(const h of houses)if(x>h.x-r&&x<h.x+h.w+r&&y>h.y-r&&y<h.y+h.h+r)return true;
- for(const t of trees)if(Math.hypot(x-t.x,y-t.y)<r+8)return true;
+ for(const t of trees)if(Math.hypot(x-t.x,y-t.y+4)<r+t.r*.62)return true;
  if(Math.hypot(x-kiln.x,y-kiln.y)<kiln.r+r)return true;
  if(((x-pond.x)/(pond.rx+r))**2+((y-pond.y)/(pond.ry+r))**2<1)return true;
  return false;
 }
-function moveEnt(e,dx,dy,r){let hit=false;const nv=vehHit(e.x,e.y,r);if(!solidHit(e.x+dx,e.y,r,nv))e.x+=dx;else hit=true;if(!solidHit(e.x,e.y+dy,r,nv))e.y+=dy;else hit=true;return hit;}
+function entHit(x,y,r,self){
+ const isF=FANS.includes(self)||self===PET;
+ for(const n of NPCS)if(n!==self&&Math.hypot(x-n.x,y-n.y)<r+9)return true;
+ for(const c of COWS)if(c!==self&&Math.hypot(x-c.x,y-c.y)<r+15)return true;
+ for(const c of crowds)if(Math.hypot(x-c.x,y-c.y)<r+8)return true;
+ for(const e of EVENTS)if(e.k==='fight'&&Math.hypot(x-e.x,y-e.y)<r+52)return true;
+ if(self!==G&&Math.hypot(x-G.x,y-G.y)<r+(isF?16:11))return true;
+ if(isF){for(const f of FANS)if(f!==self&&Math.hypot(x-f.x,y-f.y)<r+8)return true;if(self!==PET&&PET.on&&Math.hypot(x-PET.x,y-PET.y)<r+9)return true;}
+ return false;}
+function moveEnt(e,dx,dy,r,self=e){let hit=false;const nv=vehHit(e.x,e.y,r),ne=entHit(e.x,e.y,r,self);
+ const ok=(x,y)=>!solidHit(x,y,r,nv)&&(ne||!entHit(x,y,r,self));
+ if(ok(e.x+dx,e.y))e.x+=dx;else hit=true;if(ok(e.x,e.y+dy))e.y+=dy;else hit=true;return hit;}
 
 let scene='world',game=null,bikeSpd=0,clock=0,cowMsgT=0,face=1,walkT=0;
 function nearSpot(){let best=null,bd=80;for(const s of SPOTS){const d=Math.hypot(G.x-s.x,G.y-s.y);if(d<bd){bd=d;best=s}}return best;}
@@ -221,7 +234,7 @@ function updWorld(dt){
   if(v.x||v.y){const want=Math.atan2(v.y,v.x);G.ba+=clamp(angDiff(want,G.ba),-3.4*dt,3.4*dt);bikeSpd=Math.min(has('bike')?530:380,bikeSpd+420*dt*Math.hypot(v.x,v.y));}
   else bikeSpd=Math.max(0,bikeSpd-520*dt);
   const b={x:G.bx,y:G.by};
-  if(moveEnt(b,Math.cos(G.ba)*bikeSpd*dt,Math.sin(G.ba)*bikeSpd*dt,14))bikeSpd*=.5;
+  if(moveEnt(b,Math.cos(G.ba)*bikeSpd*dt,Math.sin(G.ba)*bikeSpd*dt,14,G))bikeSpd*=.5;
   for(const c of COWS)if(Math.hypot(c.x-b.x,c.y-b.y)<34&&bikeSpd>40){bikeSpd=0;b.x-=Math.cos(G.ba)*12;b.y-=Math.sin(G.ba)*12;if(cowMsgT<=0){toast('A cow is crossing. The cow always has right of way.');sfx.moo();cowMsgT=4;}}
   G.bx=b.x;G.by=b.y;G.x=b.x;G.y=b.y;
  }else{
@@ -303,7 +316,7 @@ const lvMax=()=>has('legend')?8:5,lvl=id=>(G.lv&&G.lv[id])||1;
 const PERKS=[
  {id:'legend',name:'Legend League pass',price:1500,txt:'Unlocks Legend levels 6 to 8 in every act. Much harder, way more followers, and 4-on-1 kabaddi.',un:1},
  {id:'charm',name:'Lucky lemon-chili charm',price:600,txt:'One extra life in Rooftop Run, one extra heart in Rickshaw Rush, one more guest to spare in Wedding Dance.',un:1},
- {id:'drone',name:'Drone camera',price:900,txt:'A drone films you everywhere, and camera fans start following you right away.',un:1},
+ {id:'drone',name:'Drone camera',price:900,txt:'A little drone follows you around the village, filming everything you do.',un:1},
  {id:'ticket',name:'Rickshaw season ticket',price:400,txt:'Free rickshaw rides from your Phone, forever.',un:1},
  {id:'chappal',name:'Turbo chappals',price:300,txt:'Walk 35% faster around the village.',un:1},
  {id:'goat',name:'Pet goat',price:250,txt:'A goat follows you everywhere. The village has opinions.',un:1},
@@ -520,7 +533,7 @@ function phoneTab(tab){
  <div class="igs"><div><b>${G.plays}</b><span>reels</span></div><div><b>${fmt(G.fol)}</b><span>followers</span></div><div><b>${nT}</b><span>trophies</span></div></div></div>
  <p class="hn"><b>${handle}</b> ${trending?'<span class="tr">TRENDING</span>':''}<br><span>${rankOf(G.fol)} · ${t?t.name:'No team'}${sp?` · sponsored by ${sp[1]}`:''}</span></p>
  ${t?`<p class="sm" style="color:${t.c}"><b>Team bonus:</b> ${t.b}</p>`:''}<div class="pbar"><i style="width:${pct}%"></i></div><p class="sm">${nr?`${fmt(nr[0]-G.fol)} followers to <b>${nr[1]}</b>`:'You are the King of the Fair.'}</p>
- ${(m=>m?`<p class="sm">Next milestone: <b>${fmt(m[0])} followers</b> pays ₹${fmt(m[1])}${G.fol<10000&&!has('drone')?' · fans with cameras start following you at 10,000':''}</p>`:'')(MILES.find(m=>G.fol<m[0]))}<div class="igc"><b>${trending?`You are trending! ${G.streak} good reels in a row.`:'Not trending yet. Post 2 good reels in a row.'}</b><br><span>The whole village is watching <b style="color:#db2777">#${NAMES[G.hot]}</b> right now (×1.5 followers).</span></div>
+ ${(m=>m?`<p class="sm">Next milestone: <b>${fmt(m[0])} followers</b> pays ₹${fmt(m[1])}${G.fol<500000?' · fans with cameras start following you at 500,000':''}</p>`:'')(MILES.find(m=>G.fol<m[0]))}<div class="igc"><b>${trending?`You are trending! ${G.streak} good reels in a row.`:'Not trending yet. Post 2 good reels in a row.'}</b><br><span>The whole village is watching <b style="color:#db2777">#${NAMES[G.hot]}</b> right now (×1.5 followers).</span></div>
  ${t?`<p class="ctl"><b>Team standings</b> · ${t.name} is ${ord[pos-1]} of 4</p><div class="tb">${board.map((x,i)=>`<div class="${x.id===G.team?'me':''}"><span>${i+1}. ${x.name}</span><i style="width:${Math.round(100*x.pts/maxP)}%;background:${x.c}"></i><b>${fmt(x.pts)}</b></div>`).join('')}</div>`:''}
  <p class="ctl"><b>Your reels</b></p><div class="grid">${ACTS.map((a,i)=>`<div style="background:${VIB[i%VIB.length]}"><b>${NAMES[a]}</b><span>${starStr((G.stars||{})[a]||0)}</span></div>`).join('')}</div></div>`,nav);
 }
@@ -1051,7 +1064,7 @@ function gKabaddi(){
   const a=Math.atan2(ty-o.sy,tx-o.sx),dd=Math.hypot(tx-o.sx,ty-o.sy);if(dd>2){o.sx+=Math.cos(a)*Math.min(s*dt,dd);o.sy+=Math.sin(a)*Math.min(s*dt,dd);}
   if(o.touched&&o.sx<C.x-30){o.sx=C.x-30;}
   for(const e of o.ex){e.stun=Math.max(0,e.stun-dt);let tx,ty,s2;if(!o.touched){tx=e.hx+Math.sin(o.tt*1.1+e.hy)*25;ty=e.hy+(o.py-235)*.25;s2=70;}else{tx=o.px;ty=o.py;s2=sp[o.r]*.75;}if(e.stun>0)s2=0;
-   for(const f of o.ex)if(f!==e){const df=Math.hypot(f.x-e.x,f.y-e.y);if(df<34&&df>0){e.x-=(f.x-e.x)/df*30*dt;e.y-=(f.y-e.y)/df*30*dt;}}
+   for(const f of [...o.ex,{x:o.sx,y:o.sy}])if(f!==e){const df=Math.hypot(f.x-e.x,f.y-e.y);if(df<40&&df>0){e.x-=(f.x-e.x)/df*90*dt;e.y-=(f.y-e.y)/df*90*dt;}}
    const a=Math.atan2(ty-e.y,tx-e.x),dd=Math.hypot(tx-e.x,ty-e.y);if(dd>2){e.x+=Math.cos(a)*Math.min(s2*dt,dd);e.y+=Math.sin(a)*Math.min(s2*dt,dd);}if(o.touched&&e.x<C.x-30)e.x=C.x-30;const dc=Math.hypot(e.x-C.x,e.y-C.y);if(dc>C.r-14){e.x=C.x+(e.x-C.x)/dc*(C.r-14);e.y=C.y+(e.y-C.y)/dc*(C.r-14);}}
   const gEx=o.ex.find(e=>e.stun<=0&&Math.hypot(o.px-e.x,o.py-e.y)<28);
   if((Math.hypot(o.px-o.sx,o.py-o.sy)<28||gEx)&&o.cool<=0){o.grabEx=Math.hypot(o.px-o.sx,o.py-o.sy)<28?null:gEx;
@@ -1427,16 +1440,18 @@ const GOAT_LINES=['Why is a goat following you?','Your goat has more style than 
 const FAN_LINES=['One selfie please!','I watched your reel 47 times!','Say hi to my followers!','Do the slap thing! Do the slap thing!','Can I be in your next reel?','Look this way! The light is perfect!'];
 const BUBS=[],FANS=[],PET={x:0,y:0,on:false,t:0};let chatT=2,fanT=5;
 function say(ref,text,t=3.2){for(let i=BUBS.length-1;i>=0;i--)if(BUBS[i].ref===ref)BUBS.splice(i,1);BUBS.push({ref,text,t});if(BUBS.length>4)BUBS.shift();}
-function fanCount(){let n=0;if(G.fol>=10000)n+=2;if(G.fol>=50000)n+=2;if(G.fol>=200000)n+=2;if(G.fol>=1000000)n+=2;if(has('drone'))n=Math.max(n,2);return n;}
+function fanCount(){let n=0;if(G.fol>=500000)n+=2;if(G.fol>=750000)n+=2;if(G.fol>=1000000)n+=2;return n;}
 function updLife(dt){
  for(let i=BUBS.length-1;i>=0;i--){BUBS[i].t-=dt;if(BUBS[i].t<=0)BUBS.splice(i,1);}
  chatT-=dt;if(chatT<=0){chatT=rnd(2.5,4.5);let best=null,bd=90;for(const n of NPCS){const d=Math.hypot(n.x-G.x,n.y-G.y);if(d<bd&&!BUBS.some(b=>b.ref===n)){bd=d;best=n;}}
   if(best){const pool=[...NPC_LINES,...(G.fol>=10000?FAME_LINES:[]),...(has('goat')?GOAT_LINES:[])];say(best,pick(pool));best.t=3;best.m=false;}}
- const want=fanCount();while(FANS.length<want)FANS.push({x:G.x-60+rnd(-30,30),y:G.y+rnd(-30,30),sh:pick(SHIRTS),sk:pick(SKINS),fl:0,k:FANS.length});FANS.length=want;
+ const want=fanCount();while(FANS.length<want)FANS.push({x:G.x-face*20,y:G.y+12,sh:pick(SHIRTS),sk:pick(SKINS),fl:0,k:FANS.length});FANS.length=want;
  const moving=Math.hypot(...Object.values(moveVec()))>0.1;
- FANS.forEach((f,i)=>{const tx=G.x-face*(46+(i%3)*24),ty=G.y+(i-(FANS.length-1)/2)*20;const d=Math.hypot(tx-f.x,ty-f.y);if(d>420){f.x=tx;f.y=ty;}else if(d>6){const s2=Math.min(d*3,320)*dt;moveEnt(f,(tx-f.x)/d*s2,(ty-f.y)/d*s2,7);}f.w=(f.w||0)+(d>6?dt*10:0);f.fl-=dt;if(Math.random()<dt*.5)f.fl=.12;});
+ FANS.forEach((f,i)=>{const dp=Math.hypot(f.x-G.x,f.y-G.y);if(dp<24&&dp>0){moveEnt(f,(f.x-G.x)/dp*200*dt,(f.y-G.y)/dp*200*dt,7);}
+  for(const o2 of FANS)if(o2!==f){const dd=Math.hypot(f.x-o2.x,f.y-o2.y);if(dd<16){const ax=dd?(f.x-o2.x)/dd:1,ay=dd?(f.y-o2.y)/dd:0;if(!solidHit(f.x+ax*3,f.y+ay*3,7)){f.x+=ax*3;f.y+=ay*3;}}}
+  const tx=G.x-face*(46+(i%3)*24),ty=G.y+(i-(FANS.length-1)/2)*20;const d=Math.hypot(tx-f.x,ty-f.y);if(d>420&&!solidHit(tx,ty,7)){f.x=tx;f.y=ty;}if(vehHit(f.x,f.y,7)){f.x=G.x-face*(16+i*9);f.y=G.y+14+(i%2)*10;}else if(d>6){const s2=Math.min(d*3,320)*dt;moveEnt(f,(tx-f.x)/d*s2,(ty-f.y)/d*s2,7);}f.w=(f.w||0)+(d>6?dt*10:0);f.fl-=dt;if(Math.random()<dt*.5)f.fl=.12;});
  fanT-=dt;if(fanT<=0&&FANS.length){fanT=rnd(5,9);if(!moving||Math.random()<.4)say(pick(FANS),pick(FAN_LINES),2.6);}
- if(has('goat')){if(!PET.on){PET.on=true;PET.x=G.x-30;PET.y=G.y+20;}const tx=G.x+face*-28,ty=G.y+22,d=Math.hypot(tx-PET.x,ty-PET.y);if(d>400){PET.x=tx;PET.y=ty;}else if(d>8){const s2=Math.min(d*3.2,340)*dt;moveEnt(PET,(tx-PET.x)/d*s2,(ty-PET.y)/d*s2,7);PET.a=Math.atan2(ty-PET.y,tx-PET.x);}PET.t-=dt;if(PET.t<=0){PET.t=rnd(8,14);say(PET,pick(['Meeeh.','Meh-eh-eh!','*chews your shoelace*','Meeeeeeeh!!']),1.8);}}
+ if(has('goat')){if(!PET.on||vehHit(PET.x,PET.y,7)){PET.on=true;PET.x=G.x+face*-18;PET.y=G.y+16;}const tx=G.x+face*-28,ty=G.y+22,d=Math.hypot(tx-PET.x,ty-PET.y);if(d>400){PET.x=tx;PET.y=ty;}else if(d>8){const s2=Math.min(d*3.2,340)*dt;moveEnt(PET,(tx-PET.x)/d*s2,(ty-PET.y)/d*s2,7);PET.a=Math.atan2(ty-PET.y,tx-PET.x);}PET.t-=dt;if(PET.t<=0){PET.t=rnd(8,14);say(PET,pick(['Meeeh.','Meh-eh-eh!','*chews your shoelace*','Meeeeeeeh!!']),1.8);}}
 }
 function drawLife(g,sprites){
  for(const f of FANS)sprites.push({y:f.y,d:()=>{topPerson(g,f.x,f.y,f.sh,f.sk,null,1,f.w,[face*3,-16]);g.fillStyle='#23303a';g.fillRect(f.x+5,f.y-24,7,10);if(f.fl>0){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(f.x+8,f.y-20,10,0,7);g.fill();}}});
@@ -1506,11 +1521,11 @@ function spawnVeh(type){const axis=Math.random()<.6?'h':'v',dir=Math.random()<.5
 function vehXY(v){const l=laneOf(v.axis,v.wrong?-v.dir:v.dir)+v.off;return v.axis==='h'?{x:v.p,y:l,a:v.dir>0?0:Math.PI}:{x:l,y:v.p,a:v.dir>0?Math.PI/2:-Math.PI/2};}
 function startEvent(){const k=pick(['race','fight','truck','goats','fight','race']);
  if(k==='race'){const a=spawnVeh('racer'),b=spawnVeh('racer');b.axis=a.axis;b.dir=a.dir;b.p=a.p-a.dir*40;b.p=a.p-a.dir*70;a.c='#e8475f';b.c='#2f8cff';b.sp=600;a.race=b.race=1;if(Math.hypot(G.x-(a.axis==='h'?WW/2:1080),G.y-(a.axis==='h'?800:WH/2))<900)toast('Street race! Two bikes are tearing through the village.');}
- else if(k==='fight'){for(let i=0;i<30;i++){const x=rnd(200,WW-200),y=rnd(200,WH-200);if(freeAt(x,y,30)&&Math.hypot(x-G.x,y-G.y)<700&&Math.hypot(x-G.x,y-G.y)>200){EVENTS.push({k:'fight',x,y,t:18,ph:rnd(0,6),cs:Array.from({length:7},(_,j)=>({a:j/7*Math.PI*2,sh:pick(SHIRTS),sk:pick(SKINS)})),p1:pick(SHIRTS),p2:pick(SHIRTS)});toast(pick(['Two uncles are fighting over a parking spot nearby!','A fight broke out over whose cow it is!','Two guys are arguing about cricket. It got physical.']));break;}}}
+ else if(k==='fight'){for(let i=0;i<30;i++){const x=rnd(200,WW-200),y=rnd(200,WH-200);if(freeAt(x,y,60)&&trees.every(t=>Math.hypot(t.x-x,t.y-y)>t.r+70)&&Math.hypot(x-G.x,y-G.y)<700&&Math.hypot(x-G.x,y-G.y)>200){EVENTS.push({k:'fight',x,y,t:18,ph:rnd(0,6),cs:Array.from({length:7},(_,j)=>({a:j/7*Math.PI*2,sh:pick(SHIRTS),sk:pick(SKINS)})),p1:pick(SHIRTS),p2:pick(SHIRTS)});toast(pick(['Two uncles are fighting over a parking spot nearby!','A fight broke out over whose cow it is!','Two guys are arguing about cricket. It got physical.']));break;}}}
  else if(k==='truck'){const v=spawnVeh('truck');v.mega=1;v.sp=70;toast('A truck carrying half the village just rolled in.');}
  else{const y0=pick([0,1]);EVENTS.push({k:'goats',axis:y0?'h':'v',p:rnd(300,y0?WW-300:WH-300),t:14,goats:Array.from({length:9},(_,j)=>({o:j*-26,w:rnd(-10,10)}))});}}
 const VDIM={car:[29,15],crazy:[29,15],auto:[22,14],bus:[54,19],truck:[46,19],family:[22,9],racer:[22,9],tractor:[24,15]};
-function vBox(v){const q=vehXY(v),d=VDIM[v.type]||[26,14];return v.axis==='h'?{x:q.x,y:q.y,hx:d[0],hy:d[1]}:{x:q.x,y:q.y,hx:d[1],hy:d[0]};}
+function vBox(v){const q=vehXY(v),d0=VDIM[v.type]||[26,14],d=v.mega?[d0[0]+4,d0[1]+14]:d0;return v.axis==='h'?{x:q.x,y:q.y,hx:d[0],hy:d[1]}:{x:q.x,y:q.y,hx:d[1],hy:d[0]};}
 function vehHit(x,y,r){for(const v of TRAF){const b=vBox(v);if(Math.abs(x-b.x)<b.hx+r&&Math.abs(y-b.y)<b.hy+r)return true;}return false;}
 const XB={x0:1040,x1:1120,y0:760,y1:840};
 const inX=(x,y,p)=>x>XB.x0-p&&x<XB.x1+p&&y>XB.y0-p&&y<XB.y1+p;
@@ -1530,7 +1545,7 @@ function updTraffic(dt){
   // brake and honk for the player standing in the lane (crazy drivers and racers don't)
   const ahead=(v.axis==='h'?px-q0.x:py-q0.y)*v.dir,side=Math.abs(v.axis==='h'?py-q0.y:px-q0.x),bb=vBox(v);
   if(ahead>0&&ahead<d0+60&&side<(v.axis==='h'?bb.hy:bb.hx)+12&&v.type!=='crazy'&&v.type!=='racer'){sp=Math.min(sp,ahead<d0+16?0:40);if(Math.random()<dt*1.5)beep(v.type==='bus'||v.type==='truck'?190:420,.15,'square',.03);}
-  for(const c of COWS){const ca=(v.axis==='h'?c.x-q0.x:c.y-q0.y)*v.dir,cs=Math.abs(v.axis==='h'?c.y-q0.y:c.x-q0.x);if(ca>0&&ca<d0+40&&cs<24)sp=0;}
+  for(const c of [...COWS,...NPCS,...FANS,...(PET.on?[PET]:[])]){const ca=(v.axis==='h'?c.x-q0.x:c.y-q0.y)*v.dir,cs=Math.abs(v.axis==='h'?c.y-q0.y:c.x-q0.x);if(ca>-d0&&ca<d0+30&&cs<(v.axis==='h'?vBox(v).hy:vBox(v).hx)+14)sp=0;}
   if(v.type==='crazy')v.off=Math.sin(v.t*3)*6;if(v.type==='family')v.off=Math.sin(v.t*1.7)*3;
   v.p+=v.dir*sp*dt;v.cur=sp;const len=v.axis==='h'?WW:WH;if(v.p<-120||v.p>len+120){TRAF.splice(i,1);continue;}
   // bump the player out of the way if the vehicle touches them
@@ -1592,7 +1607,7 @@ function drawWorld(){
  // chai
  g.fillStyle='#6b3f1f';g.fillRect(1150,660,64,40);for(let i=0;i<4;i++){g.fillStyle=i%2?'#ff5d8f':'#ffd34d';g.fillRect(1146+i*18,652,18,14);}g.fillStyle='#ddd';g.beginPath();g.arc(1182,676,7,0,7);g.fill();
  g.fillStyle='#0b7a75';g.fillRect(585,682,72,34);for(let i=0;i<4;i++){g.fillStyle=i%2?'#5de0ff':'#ffd34d';g.fillRect(581+i*20,674,20,14);}
- topCar(g,{type:'auto',t:0},{x:1455,y:730,a:0});topCar(g,{type:'auto',t:0},{x:1545,y:730,a:Math.PI});
+ topCar(g,{type:'auto',t:0},{x:1550,y:722,a:0});topCar(g,{type:'auto',t:0},{x:1650,y:722,a:Math.PI});
  const sprites=[];
  for(const h of houses)sprites.push({y:h.y+h.h,d:()=>{g.fillStyle='rgba(0,0,0,.2)';g.fillRect(h.x+8,h.y+10,h.w,h.h);g.fillStyle=h.c;g.fillRect(h.x,h.y,h.w,h.h);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(h.x,h.y,h.w,8);g.fillRect(h.x,h.y,8,h.h);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(h.x+h.w*.55,h.y+h.h*.2,h.w*.3,h.h*.25);g.fillStyle='#5a3a2a';g.fillRect(h.x+h.w/2-12,h.y+h.h-6,24,6);}});
  for(const t of trees)sprites.push({y:t.y+8,d:()=>{g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(t.x+8,t.y+10,t.r,t.r*.6,0,0,7);g.fill();g.fillStyle='#3d6a2e';g.beginPath();g.arc(t.x,t.y-6,t.r,0,7);g.fill();g.fillStyle='#4f8a3a';g.beginPath();g.arc(t.x-5,t.y-11,t.r*.6,0,7);g.fill();}});
