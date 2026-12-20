@@ -432,6 +432,9 @@ const QUICK={
 const MACT={b2p:'bike',b3p:'bike',r3s:'rope',r5s:'rope',k2:'kabaddi',k3:'kabaddi',h2:'brick',h3:'brick',p1:'park',p2:'park',p3:'park',w2:'water',w3:'water',dr1:'drive',dr2:'drive',sh1:'showdown',sh2:'showdown',c1:'cook',c2:'cook',d1:'dance',d2:'dance'};
 function goal(){
  if(G.sta<staCost())return{id:'chai',text:'Low stamina: get tea at the tea stall'};
+ const pl=id=>(G.stars||{})[id]!=null;
+ if(!pl('kabaddi'))return{id:'kabaddi',text:'Start here: Circle Kabaddi'};
+ if(!pl('park')&&!pl('drive'))return{id:'park',text:'Next up: Rooftop Run'};
  const m=(G.mis||[]).map(id=>MISSIONS.find(x=>x.id===id)).find(m=>m&&MACT[m.id]);
  if(m)return{id:MACT[m.id],text:m.t};
  return{id:G.hot,text:`Play the #trending act: ${NAMES[G.hot]}`};
