@@ -25,17 +25,29 @@
 <meta name="twitter:title" content="Viral India: the village fair stunt game">
 <meta name="twitter:description" content="Viral India is a free browser game set at a fictional Indian village fair. Roam the village, join absurd viral stunts like circle kabaddi, rope-pulling motorbikes and rooftop runs, beat rival creators and grow your followers.">
 <meta name="twitter:image" content="https://stevenclark07.github.io/Viral-India/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Poppins-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Poppins-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Poppins-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Poppins-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/Poppins-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/Poppins-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#23303a;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:'Baloo 2',system-ui,sans-serif;color:#fff8e6}
+html,body{margin:0;height:100%;background:#23303a;overflow:hidden;touch-action:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:'Baloo 2',system-ui,sans-serif;color:#fff8e6}
 canvas{display:block;width:100vw;height:100vh;height:100dvh}
 #modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,30,40,.45);padding:16px;z-index:5}
 #modal[hidden]{display:none}
 .card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fffaf0;color:#2b2118;border:3px solid #f59e0b;border-radius:18px;padding:22px 22px 18px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
-.card h1.logo{margin:0 0 8px;line-height:0;max-width:380px}.card h1{font-size:44px;line-height:1.02;margin:0 0 6px;color:#e8590c;font-weight:800}
+.card h1.logo{margin:0 0 8px;line-height:0;max-width:380px}.card h1.logo.sm{max-width:240px}.card h1{font-size:44px;line-height:1.02;margin:0 0 6px;color:#e8590c;font-weight:800}
 .card h2{font-size:32px;line-height:1.05;margin:0 0 6px;color:#e8590c;font-weight:800}
 .card p{margin:6px 0;font-size:17px;line-height:1.45}
 .card .ctl{background:#fdeccd;border-radius:10px;padding:8px 12px;font-size:15px;color:#7a4a10}
@@ -85,7 +97,7 @@ details{background:#fdeccd;border-radius:10px;padding:8px 12px;margin:8px 0}summ
 <path d="M112 86h13v13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="p" x="210" y="112" font-size="76" font-weight="900" fill="#000080" letter-spacing="-2">VIRAL</text>
 <text class="p" x="214" y="160" font-size="38" font-weight="800" fill="#FF9933" letter-spacing="14">INDIA</text></svg></template>
-<script>
+<script type="text/x-game" id="game-src">
 {
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const ph=document.getElementById('ph'),mu=document.getElementById('mu'),M=document.getElementById('modal'),pad=document.getElementById('pad'),bA=document.getElementById('bA'),bB=document.getElementById('bB');
@@ -96,12 +108,14 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),
 let sd=11;const sr=()=>((sd=(sd*16807)%2147483647)/2147483647);
 const fmt=n=>Math.round(n).toLocaleString('en-IN');
 function rr(g,x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);}
-const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+const isTouch=CG.touch;
 if(isTouch)pad.classList.add('on');
 
 /* ---------- sound ---------- */
 let AC=null;
-function unlockAudio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();else if(AC.state==='suspended')AC.resume();}catch(e){}}
+function applyMute(){if(!AC)return;try{(CG.adPlaying||CG.sdkMute)?AC.suspend():AC.resume();}catch(e){}}
+addEventListener('cg-audio',applyMute);
+function unlockAudio(){if(CG.adPlaying||CG.sdkMute){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.suspend();}catch(e){}return;}try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();else if(AC.state==='suspended')AC.resume();}catch(e){}}
 function beep(f=440,d=.1,type='square',v=.06,slide=0){if(!AC)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
 const sfx={
  cheer(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.07),i*90))},
@@ -120,19 +134,20 @@ const DEF={money:50,fol:0,sta:100,x:1080,y:800,onBike:false,bx:990,by:885,ba:0,p
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 let G=fresh();
 function load(d){if(d&&typeof d.fol==='number'){G=Object.assign(fresh(),d);for(const k of ['best','lv','perks','trend','stars','troph'])G[k]=Object.assign({},G[k]);G.mis=[...(G.mis||[])];G.misDone=[...(G.misDone||[])];}}
-try{load(JSON.parse(localStorage.getItem('melaMayhem1')||'null'))}catch(e){}
-function save(){try{localStorage.setItem('melaMayhem1',JSON.stringify(G))}catch(e){}}
+try{load(JSON.parse(CG.store.get('melaMayhem1')||'null'))}catch(e){}
+let lastSaved='';function save(){try{const j=JSON.stringify(G);if(j!==lastSaved){lastSaved=j;CG.store.set('melaMayhem1',j);}}catch(e){}}
 setInterval(save,3000);
 
 /* ---------- input ---------- */
 const keys={};let joy=null;
+const keyOf=e=>/^Key[A-Z]$/.test(e.code||'')?e.code.slice(3).toLowerCase():(e.key||'').toLowerCase();
 function moveVec(){
  let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(joy){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,m=Math.hypot(dx,dy);if(m>8){x=dx/Math.max(m,50);y=dy/Math.max(m,50);}}
  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x,y};
 }
 addEventListener('keydown',e=>{
- unlockAudio();const k=e.key.toLowerCase();
+ unlockAudio();const k=keyOf(e);
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(e.repeat)return;keys[k]=true;
  if(!M.hidden){if(k==='enter'||k===' '||k==='e'){const b=M.querySelector('.row button');b&&b.click();}return;}
@@ -143,7 +158,7 @@ addEventListener('keydown',e=>{
  if(k==='m')setMusic(!musicOn);
  if(k==='p'||k==='tab'){e.preventDefault();openPhone();}
 });
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+addEventListener('keyup',e=>{keys[keyOf(e)]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy=null});
 cv.addEventListener('pointerdown',e=>{
  unlockAudio();
@@ -430,8 +445,9 @@ const WINF={drive:r=>!!r.finished&&r.time<=r.rt,showdown:r=>r.won>=2,cook:r=>r.p
 const TEAMS=[{id:'mango',name:'Team Mango',c:'#f59e0b',k:1.05,b:'Sweet deals: +15% money from every act',d:'Sweet, popular, always making money.'},{id:'tiger',name:'Team Tiger',c:'#ea580c',k:1.12,b:'Fierce: +20% followers every time you beat a rival',d:'The strongest team. Loves a fight.'},{id:'peacock',name:'Team Peacock',c:'#0e7490',k:.97,b:'Show-off: +4% chance a good reel goes viral',d:'All style, all drama, all cameras.'},{id:'lotus',name:'Team Lotus',c:'#db2777',k:.9,b:'Calm and steady: acts cost 4 less stamina',d:'The underdogs. Patient and tireless.'}];
 const myTeam=()=>TEAMS.find(t=>t.id===G.team);
 function teamBoard(){const base=1500*(G.plays+4);return TEAMS.map((t,i)=>({...t,pts:t.id===G.team?Math.round(base*.55+(G.teamPts||0)):Math.round(base*t.k+800*Math.sin(G.plays*.9+i*2)+800)})).sort((a,b)=>b.pts-a.pts);}
-function pickTeam(after){
- M.innerHTML=`<div class="card"><h2>Pick your team</h2><p>Four village teams are battling for the fair's trophy. Every reel you post earns points for your team.</p><div class="tpick">${TEAMS.map(t=>`<button data-team="${t.id}" style="border-color:${t.c}"><b style="color:${t.c}">${t.name}</b><span>${t.d}</span><em style="background:${t.c}">${t.b}</em></button>`).join('')}</div></div>`;
+function ctlTip(){toast(isTouch?'Drag on the left side to move. Tap Act to join an act.':'Move with WASD or the arrow keys. Press E to join an act, P for your phone.');}
+function pickTeam(after,intro){
+ M.innerHTML=`<div class="card">${intro?`<h1 class="logo sm" aria-label="Viral India">${document.getElementById('logoT').innerHTML}</h1><p>Welcome to Bhaironpur, where the village fair never ends. Join the wildest stunts, post every reel, and grow from village kid to <b>King of the Fair</b>.</p><h2>Pick your team to start</h2>`:'<h2>Pick your team</h2>'}<p>Four village teams are battling for the fair's trophy. Every reel you post earns points for your team.</p><div class="tpick">${TEAMS.map(t=>`<button data-team="${t.id}" style="border-color:${t.c}"><b style="color:${t.c}">${t.name}</b><span>${t.d}</span><em style="background:${t.c}">${t.b}</em></button>`).join('')}</div></div>`;
  M.hidden=false;M.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{G.team=b.dataset.team;G.teamPts=G.teamPts||0;M.hidden=true;save();sfx.cheer();toast(`Welcome to ${myTeam().name}!`);after&&after();});
 }
 
@@ -484,7 +500,7 @@ function drawJuice(){
 }
 /* music: Indian-style track. Tabla keherwa rhythm, tanpura-like drone, sitar-like melody in raag Bhupali */
 let musicOn=true,beatStep=0,drone=null,melIdx=3;
-try{musicOn=localStorage.getItem('melaMusic')!=='off'}catch(e){}
+try{musicOn=CG.store.get('melaMusic')!=='off'}catch(e){}
 const SA=146.83,SCALE=[-5,-3,0,2,4,7,9,12,14,16,19];
 const semi=n=>SA*Math.pow(2,n/12);
 function pluck(f,v=.045,d=.7){if(!AC)return;try{const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o2.type='square';o.frequency.setValueAtTime(f*1.03,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);o2.frequency.setValueAtTime(f*2.01,t);fl.type='lowpass';fl.Q.value=6;fl.frequency.setValueAtTime(3200,t);fl.frequency.exponentialRampToValueAtTime(500,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);o2.connect(fl);fl.connect(g).connect(AC.destination);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d);}catch(e){}}
@@ -517,7 +533,7 @@ function filmyStep(i,step){const s=i%8,bar=Math.floor(i/8);
  if(s===4)noiseHit(.2,.09,1200);
  if(s%2===0)beep(SA/2*Math.pow(2,CHORD[bar%8]/12),step*1.6,'sawtooth',.05,0);
  if(bar>=2){const n=HOOK[(i-16)%32];if(n!=null)harm(semi(n+12),step*.95,.03);}}
-function setMusic(on){musicOn=on;try{localStorage.setItem('melaMusic',on?'on':'off')}catch(e){}mu.textContent=on?'Music on':'Music off';}
+function setMusic(on){musicOn=on;CG.store.set('melaMusic',on?'on':'off');mu.textContent=on?'Music on':'Music off';}
 
 function openSpot(s){
  if(s.id==='chai'){
@@ -541,6 +557,7 @@ function openShop(){
  <div class="shop"><p class="ctl"><b>Unlocks and gear</b></p>${PERKS.filter(p=>p.un).map(p=>`<div class="item"><div><b>${p.name}</b><br><span>${p.txt}</span></div>${has(p.id)?'<em>Owned</em>':`<button data-buy="${p.id}" class="${G.money<p.price?'ghost':''}">₹${fmt(p.price)}</button>`}</div>`).join('')}</div><p class="ctl"><b>Follower boosts</b></p><div class="shop">${PERKS.filter(p=>!p.un).map(p=>`<div class="item"><div><b>${p.name}</b><br><span>${p.txt}</span></div>${has(p.id)?'<em>Owned</em>':`<button data-buy="${p.id}" class="${G.money<p.price?'ghost':''}">₹${fmt(p.price)}</button>`}</div>`).join('')}</div>`,[['Leave',()=>{}]]);
  M.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const p=PERKS.find(x=>x.id===b.dataset.buy);if(G.money<p.price){toast(`You need ₹${fmt(p.price-G.money)} more.`);return;}G.money-=p.price;G.perks[p.id]=1;save();sfx.cheer();toast(`Bought: ${p.name}`);openShop();});
 }
+function confirmReset(){modal('<h2>Start over?</h2><p>This wipes your followers, money, stars, trophies and team. It cannot be undone.</p>',[['Keep playing',()=>{}],['Start over',()=>{G=fresh();fillMissions();dispFol=0;save();pickTeam(ctlTip,true);}]]);}
 function openPhone(){
  if(scene!=='world'||!M.hidden)return;phoneTab('profile');}
 const THUMB={},TH_T={bike:[4.6,560],rope:[3,225],brick:[3,600],kabaddi:[3,400],park:[1.5,225],water:[3,575],cook:[5.5,400],dance:[5,225],showdown:[4.5,400],drive:[3,400]};
@@ -554,7 +571,7 @@ function phoneTab(tab){
  const nr=nextRank(G.fol),sp=sponsor(),prevN=[...RANKS].reverse().find(([n])=>n<=G.fol)[0],pct=nr?Math.round(100*(G.fol-prevN)/(nr[0]-prevN)):100;
  const t=myTeam(),board=teamBoard(),pos=board.findIndex(x=>x.id===G.team)+1,maxP=Math.max(...board.map(x=>x.pts)),nT=Object.keys(G.troph||{}).length;
  const ord=['1st','2nd','3rd','4th'];
- const nav=[['Profile',()=>phoneTab('profile')],['Missions',()=>phoneTab('missions')],['Travel',()=>phoneTab('travel')],['Close',()=>{}]].filter(x=>x[0].toLowerCase()!==tab);
+ const nav=[['Profile',()=>phoneTab('profile')],['Missions',()=>phoneTab('missions')],['Travel',()=>phoneTab('travel')],['Close',()=>{}]].filter(x=>x[0].toLowerCase()!==tab);if(tab==='profile')nav.push(['Start over',confirmReset]);
  if(tab==='missions'){modal(`<h2>Missions</h2><ol class="steps">${G.mis.map(id=>{const m=MISSIONS.find(x=>x.id===id),[f,r]=MREW(m);return `<li>${m.t} <span class="rw">+${fmt(f)} followers, +₹${r}</span></li>`}).join('')}</ol><p class="ctl"><b>Rivals beaten</b> ${nT} of ${ACTS.length}</p><p>${ACTS.map(a=>`${(G.troph||{})[a]?'<b style="color:#15803d">✓</b>':'○'} ${RIVALS[a].name}`).join(' &nbsp; ')}</p>`,nav);return;}
  if(tab==='travel'){modal(`<h2>Rickshaw ride</h2><p>₹5 to anywhere in Bhaironpur.</p><div class="shop">${SPOTS.map(sp=>{const a=sp.id,act=ACTS.includes(a);return `<div class="item"><div><b>${sp.name}</b>${G.hot===a?' <b style="color:#db2777">#trending</b>':''}<br><span>${act?`${starStr((G.stars||{})[a]||0)} · level ${lvl(a)}`:sp.tag}</span></div><button data-go="${a}">Go ₹5</button></div>`}).join('')}</div>`,nav);
   M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{M.hidden=true;travel(b.dataset.go);});return;}
@@ -573,7 +590,8 @@ function setPad(id){
 }
 function startGame(id){game=MAKERS[id]();game.id=id;scene='game';setPad(id);sfx.dhol();}
 const CAPS=['Do not miss this video','Real village strength','The uncles approved this','Do not try this at home. Or at the fair.','Strength of ten buffaloes','Do not show this to Mom','Part 2 tomorrow if I survive'];
-function endGame(){
+function endGame(){if(!game||game._end)return;game._end=1;CG.ad(showResults);}
+function showResults(){
  const r=game.res,id=game.id;r.rt=nextT[id];delete nextT[id];scene='world';game=null;setPad('world');
  const rv=r.rv||RIVALS[id],won=WINF[id](r);r.win=won;
  r.id=id;const L=lvl(id),q=clamp(r.q,0,1),rank0=rankOf(G.fol),sp0=sponsor();
@@ -608,7 +626,7 @@ function endGame(){
  const rank1=rankOf(G.fol),sp1=sponsor();
  if(viral||rank1!==rank0)sfx.cheer();else if(fol>0)sfx.dhol();else sfx.oof();
  popUp(`${fol<0?'−':'+'}${fmt(Math.abs(fol))} followers`,fol<0?'#ff5d8f':'#7ee0a1');popUp(`+₹${fmt(money)}`,'#ffb627');
- if(viral||lvUp||rank1!==rank0||r.stars===3||newTroph)confetti();
+ if(viral||lvUp||rank1!==rank0||r.stars===3||newTroph){confetti();CG.happy();}
  const notes=[];if(viral)notes.push('Your reel went VIRAL!');if(lvUp)notes.push(`Level up! ${NAMES[id]} is now level ${L+1}`);if(rank1!==rank0)notes.push(`New rank: ${rank1}!`);
  for(const m of miles)notes.push(`Milestone: ${fmt(m[0])} followers! +₹${fmt(m[1])}`);if(miles.length)confetti();
  if(newTroph)notes.push(`You beat ${rv.name}! New trophy`);for(const m of done)notes.push(`Mission complete: +${fmt(MREW(m)[0])} followers`);if(sp1&&sp1!==sp0)notes.push(`New sponsor: ${sp1[1]}`);
@@ -1713,7 +1731,8 @@ let last=performance.now();
 function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  for(const t of toasts)t.life-=dt;while(toasts.length&&toasts[0].life<=0)toasts.shift();
- if(M.hidden){if(scene==='world')updWorld(dt);else if(game){game.update(dt);if(game.done&&game.res&&(game.endT=(game.endT||0)+dt)>1.1)endGame();}}
+ CG.play(M.hidden&&!CG.adBusy);
+ if(M.hidden&&!CG.adBusy){if(scene==='world')updWorld(dt);else if(game){game.update(dt);if(game.done&&game.res&&(game.endT=(game.endT||0)+dt)>1.1)endGame();}}
  if(scene==='world'||!game)drawWorld();else drawGame();
  drawJoy();updJuice(dt);drawJuice();arrowsEl.classList.toggle('on',isTouch&&scene==='game'&&!!game&&(game.id==='dance'||(game.id==='cook'&&game.useDir)||(game.id==='kabaddi'&&game.st==='grab')));
  requestAnimationFrame(loop);
@@ -1723,13 +1742,50 @@ function start(d){
  G.onBike=false;
  window.claude?.hot?.snapshot?.(()=>({G}));
  fillMissions();setPad('world');setMusic(musicOn);dispFol=G.fol;
- const returning=G.plays>0;
- modal(`<h1 class="logo" aria-label="Viral India">${document.getElementById('logoT').innerHTML}</h1><p>Welcome to Bhaironpur, a village where the evening fair never really ends. Wander around, hop on a motorcycle, and sign up for the most painful-looking acts at the fair. Every stunt becomes a reel. Every reel gets you followers.</p><p class="ctl">${isTouch?'Drag on the left side to move. Tap <b>Act</b> to talk, ride or join an act.':'Move with <b>WASD</b> or the arrow keys. Press <b>E</b> to join an act, ride the motorcycle or shop. Press <b>P</b> for your phone.'}</p><p>${returning?`Welcome back. You are a <b>${rankOf(G.fol)}</b> with ${fmt(G.fol)} followers.`:'Goal: reach 1,000,000 followers and become <b>King of the Fair</b>. Press <b>'+(isTouch?'Phone':'P')+'</b> any time for your missions, levels and what is trending.'}</p>`,
-  returning?[['Continue',()=>{if(!G.team)pickTeam();}],['Start over',()=>{G=fresh();fillMissions();save();pickTeam();}]]:[['Enter the fair',()=>pickTeam()]]);
+ if(!G.team)pickTeam(ctlTip,true);
+ else toast(`Welcome back! You are a ${rankOf(G.fol)} with ${fmt(G.fol)} followers.`);
+ CG.run(s=>s.game.loadingStop());
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+<script>
+/* Boot: start the CrazyGames SDK when available, then run the game. Works anywhere else too. */
+(function(){
+ const CG=window.CG={sdk:null,env:'none',playing:false,adBusy:false,adPlaying:false,sdkMute:false,
+  touch:matchMedia('(pointer:coarse)').matches||'ontouchstart' in window,
+  ok(){return !!this.sdk&&(this.env==='crazygames'||this.env==='local');},
+  run(f){if(!this.ok())return;try{f(this.sdk);}catch(e){}},
+  play(on){if(on===this.playing)return;this.playing=on;this.run(s=>on?s.game.gameplayStart():s.game.gameplayStop());},
+  happy(){this.run(s=>s.game.happytime());},
+  ad(done){
+   if(!this.ok()||this.adBusy){done();return;}
+   this.adBusy=true;let fin=false;
+   const end=()=>{if(fin)return;fin=true;this.adBusy=false;this.adPlaying=false;window.dispatchEvent(new Event('cg-audio'));done();};
+   try{this.sdk.ad.requestAd('midgame',{adStarted:()=>{this.adPlaying=true;window.dispatchEvent(new Event('cg-audio'));},adFinished:end,adError:end});}catch(e){end();}
+  },
+  store:{
+   get(k){try{if(CG.ok())return CG.sdk.data.getItem(k);}catch(e){}try{return localStorage.getItem(k);}catch(e){return null;}},
+   set(k,v){try{if(CG.ok()){CG.sdk.data.setItem(k,v);return;}}catch(e){}try{localStorage.setItem(k,v);}catch(e){}}
+  }
+ };
+ let booted=false;
+ function go(){if(booted)return;booted=true;const s=document.createElement('script');s.textContent=document.getElementById('game-src').textContent;document.body.appendChild(s);}
+ const sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+ sc.onload=async()=>{
+  try{const S=window.CrazyGames&&window.CrazyGames.SDK;if(S){await S.init();
+   if(!booted){CG.sdk=S;CG.env=S.environment;
+    if(CG.ok()){
+     CG.run(s=>s.game.loadingStart());
+     const t=S.user&&S.user.systemInfo&&S.user.systemInfo.device&&S.user.systemInfo.device.type;if(t)CG.touch=(t==='mobile'||t==='tablet');
+     const upd=()=>{CG.sdkMute=!!(S.game.settings&&S.game.settings.muteAudio);window.dispatchEvent(new Event('cg-audio'));};
+     try{upd();S.game.addSettingsChangeListener(upd);}catch(e){}
+    }}}}catch(e){}
+  go();
+ };
+ sc.onerror=go;document.head.appendChild(sc);setTimeout(go,5000);
+})();
 </script>
 </body>
 </html>
