@@ -4,7 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Viral India</title>
-<meta name="claude:search" content="A playable top-down open-world browser game set in a fictional Indian village fair at dusk. Walk or ride a motorcycle around the village, then join absurd strength stunts as minigames: bikes rolling over you, pulling motorbikes with a rope, smashing bricks with a sledgehammer, and a circle kabaddi raid. Earn rupees and followers to climb from village kid to fair legend. Works with keyboard or touch controls.">
+<meta name="claude:search" content="A playable top-down open-world browser game set in a fictional Indian village fair. Walk, ride a motorcycle or take a rickshaw around the village and join ten absurd viral-stunt minigames: circle kabaddi, bikes riding over you, rope-pulling motorbikes, hammer on a brick, rooftop run, water touch, street food stall, wedding dance, team balloon showdown and rickshaw rush. Beat rival creators, earn rupees and followers, and climb from village kid to king of the fair. Keyboard or touch controls.">
+<meta name="description" content="Viral India is a free browser game set at a fictional Indian village fair. Roam the village, join absurd viral stunts like circle kabaddi, rope-pulling motorbikes and rooftop runs, beat rival creators and grow your followers.">
+<meta name="theme-color" content="#FF9933">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viral India">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viral India: the village fair stunt game">
+<meta property="og:description" content="Viral India is a free browser game set at a fictional Indian village fair. Roam the village, join absurd viral stunts like circle kabaddi, rope-pulling motorbikes and rooftop runs, beat rival creators and grow your followers.">
+<meta property="og:image" content="https://stevenclark07.github.io/Viral-India/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://stevenclark07.github.io/Viral-India/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Viral India: the village fair stunt game">
+<meta name="twitter:description" content="Viral India is a free browser game set at a fictional Indian village fair. Roam the village, join absurd viral stunts like circle kabaddi, rope-pulling motorbikes and rooftop runs, beat rival creators and grow your followers.">
+<meta name="twitter:image" content="https://stevenclark07.github.io/Viral-India/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +50,7 @@ button:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
 #pad button{width:78px;height:78px;border-radius:50%;font-size:18px;padding:0;opacity:.92}
 #bB{background:#2c8fd6;box-shadow:0 4px 0 #14507c}
 #bB[hidden],#ph[hidden],#mu[hidden]{display:none}
-#arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));display:none;gap:10px;z-index:4}#arrows.on{display:flex}#arrows button{width:68px;height:68px;border-radius:14px;font-size:24px;padding:0;background:#0b7a75;box-shadow:0 4px 0 #075450}
+#arrows{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));display:none;gap:10px;z-index:4}#arrows.on{display:flex}#arrows button{width:68px;height:68px;border-radius:14px;font-size:24px;padding:0;background:#0b7a75;box-shadow:0 4px 0 #075450}
 #mu{position:fixed;top:calc(min(170px,30vw)*0.727 + 72px);right:12px;z-index:3;min-height:36px;padding:2px 12px;font-size:14px;background:#fffaf0;color:#2b2118;box-shadow:0 3px 0 #cdbb98}
 i.sg{font-style:normal;color:#f5b301;text-shadow:0 0 1px #7a4a10,0 1px 0 #b45309}i.sx{font-style:normal;color:#d6d3cc}.stars{font-size:26px;color:#f59e0b;margin:0;letter-spacing:2px}.stars span{font-size:14px;color:#7a4a10;letter-spacing:0}.big3{font-size:44px;text-align:center}
 .quick{margin:6px 0;padding-left:20px;font-size:17px;line-height:1.5}.quick li::marker{color:#f97316}
@@ -49,6 +69,7 @@ details{background:#fdeccd;border-radius:10px;padding:8px 12px;margin:8px 0}summ
 .up{color:#d9480f;font-weight:800}.viral{font-size:52px;font-weight:800;color:#e11d48;margin:0;line-height:1;text-align:center}
 .cm{list-style:none;padding:0;margin:6px 0;font-size:15px;color:#444}.cm b{color:#0369a1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-height:500px){.card{padding:14px 16px 12px;max-height:96vh}.card h1.logo{max-width:230px}.card h1{font-size:34px}.card h2{font-size:26px}.card p{font-size:15px;line-height:1.35}.row{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -144,7 +165,7 @@ function modal(html,btns){
  M.innerHTML=`<div class="card">${html}<div class="row">${btns.map((b,i)=>`<button data-i="${i}" class="${i?'ghost':''}">${b[0]}</button>`).join('')}</div></div>`;
  M.hidden=false;joy=null;
  M.querySelectorAll('button').forEach(b=>b.onclick=()=>{unlockAudio();M.hidden=true;btns[+b.dataset.i][1]()});
- setTimeout(()=>{const b=M.querySelector('.row button');b&&b.focus()},30);
+ setTimeout(()=>{const b=M.querySelector('.row button');b&&b.focus({preventScroll:true})},30);
 }
 const toasts=[];
 function toast(t){toasts.push({t,life:2.6});if(toasts.length>3)toasts.shift();}
@@ -548,7 +569,7 @@ function phoneTab(tab){
 }
 function setPad(id){
  bB.hidden=id!=='rope'&&id!=='park'&&id!=='kabaddi'&&id!=='showdown';bB.textContent=id==='park'?'Slide':id==='kabaddi'?'Shove':'R';ph.hidden=id!=='world';mu.hidden=id!=='world';
- bA.textContent=id==='world'?'Act':BTN[id];
+ bA.textContent=id==='world'?'Act':BTN[id];bA.hidden=id==='dance';
 }
 function startGame(id){game=MAKERS[id]();game.id=id;scene='game';setPad(id);sfx.dhol();}
 const CAPS=['Do not miss this video','Real village strength','The uncles approved this','Do not try this at home. Or at the fair.','Strength of ten buffaloes','Do not show this to Mom','Part 2 tomorrow if I survive'];
@@ -603,7 +624,7 @@ const CHAMPS={mango:{name:'Mango Meena',long:1,hi:'Team Mango has never lost a b
 function gShow(){
  const L=lvl('showdown')-1,NF=14+3*L,NS=5,N=NF+NS,KEYS=isTouch?['L','R']:['Z','X'];
  const mine=myTeam()||TEAMS[0],opp=TEAMS.filter(t=>t.id!==mine.id).sort((a,b)=>a.k-b.k);
- const SPX=46,X0=170,STW=56,STH=20,G1=228,G2=410,STH0=0;
+ const SPX=46,X0=170,STW=56,STH=20,G1=228,G2=410;
  const bx=i=>i<NF?X0+i*SPX:X0+NF*SPX+20+(i-NF)*STW,S0=bx(NF)-STW/2;
  const hAt=x=>x<S0?0:Math.min(NS,Math.floor((x-S0)/STW)+1)*STH,FIN=bx(N-1)+70;
  const o={heat:0,ph:'intro',t:0,tt:0,won:0,lost:0,log:[],ps:[],done:false,res:null,miss:0,hits:0,msg:'',mT:0,mc:'#23303a',banner:'',cam:0};
@@ -808,7 +829,7 @@ function speech(g,x,y,t){g.font="700 15px 'Baloo 2',sans-serif";g.textAlign='cen
 function gBike(){
  const RT=curRT('bike');
  const L=lvl('bike')-1,PW=Math.max(10,18-2*L),GW=Math.max(28,48-5*L),SPD=1+.12*L,WOB=L>0?.35*Math.min(1,L/2):0;
- const GY=372,PL0=515,PL1=600,PH=40,R0=400,R1=690,MAT0=380,MAT1=700,FEET=650,chestX=PL0,S=1.5;
+ const GY=372,PL0=515,PL1=600,PH=40,R0=400,R1=690,MAT0=380,MAT1=700,FEET=650,chestX=PL0;
  function surf(x,sag){if(x<=R0||x>=R1)return 0;if(x<PL0)return PH*(x-R0)/(PL0-R0);if(x>PL1)return PH*(R1-x)/(R1-PL0>0?R1-PL1:1);const u=(x-PL0)/(PL1-PL0);return PH-sag*2*4*u*(1-u)*.5;}
  const runs=[
   {v:210,c:'#c0392b',r:[{c:'#ffffff',sk:'#8d5a3a'}],label:'Warm-up: one rider'},
@@ -990,22 +1011,6 @@ function kabCrowd(g,tt,hype){const C={x:400,y:235,r:190};
   if(n%11===0){const fx=x+10,fy=yy-34,fl=Math.sin(tt*10+n)*4;g.strokeStyle='#6b4a2a';g.lineWidth=2;g.beginPath();g.moveTo(x+8,yy);g.lineTo(fx,fy);g.stroke();
    const fc=[['#ff9933','#fff','#138808'],[VIB[n%10],VIB[(n+4)%10],VIB[(n+4)%10]]][n%2];for(let j=0;j<3;j++){g.fillStyle=fc[j];g.beginPath();g.moveTo(fx,fy+j*5);g.lineTo(fx+22,fy+j*5+fl);g.lineTo(fx+22,fy+j*5+5+fl);g.lineTo(fx,fy+j*5+5);g.fill();}}}
  for(let i=0;i<=30;i++){const x=i*27,y=8+Math.sin(i/30*Math.PI)*18;g.fillStyle=VIB[i%VIB.length];g.beginPath();g.moveTo(x-9,y);g.lineTo(x+9,y);g.lineTo(x,y+14);g.fill();}
-}
-function kabCloseUpUnused(){}
-function drawSlap(g,sl,px,py,sx,sy){
- const p=clamp(1-sl.t/.45,0,1),e=p<.5?p/.5:1,a=Math.atan2(sy-py,sx-px),al=sl.t<0?clamp(1+sl.t/.25,0,1):1;
- const cx=sx-Math.cos(a)*8,cy=sy-Math.sin(a)*8-4,sw=Math.sin(a+Math.PI/2)*sl.side*(1-e)*55,cw=Math.cos(a+Math.PI/2)*sl.side*(1-e)*55;
- const hx=px+(cx-px)*e+cw,hy=py-30+(cy-py+30)*e+sw;
- g.save();g.globalAlpha=al;
- if(p>=.5){const k=clamp((p-.5)/.5,0,1)+(sl.t<0?1:0);g.save();g.translate(cx,cy);g.fillStyle='#ffd34d';g.beginPath();for(let j=0;j<18;j++){const r=(j%2?14:34)*(.75+k*.35),an=j/18*Math.PI*2+.2;g.lineTo(Math.cos(an)*r,Math.sin(an)*r);}g.closePath();g.fill();g.strokeStyle='#ff8a00';g.lineWidth=2;g.stroke();g.restore();}
- g.save();g.translate(hx,hy);g.rotate(a+sl.side*(1-e)*1.3);g.scale(2,2);g.lineWidth=1.2;g.strokeStyle='#8d5a3a';
- g.fillStyle='#ff5d8f';rr(g,-20,-7,9,14,4);g.fill();
- g.fillStyle='#f6c2a0';g.beginPath();g.ellipse(-3,0,10,9.5,0,0,7);g.fill();g.stroke();
- for(let f=0;f<4;f++){g.beginPath();g.ellipse(8.5,-6.6+f*4.4,5,2.3,0,0,7);g.fill();g.stroke();}
- g.beginPath();g.ellipse(-1,-10,2.6,5,-.7,0,7);g.fill();g.stroke();
- g.fillStyle='rgba(255,120,140,.45)';g.beginPath();g.arc(-4,2,3,0,7);g.fill();g.restore();
- if(p>=.5)bigText(g,sl.w,sx,sy-58-clamp((p-.5)*40,0,14),'#fff',26);
- g.restore();
 }
 function kWrestler(g,x,y,o){g.save();g.translate(x,y);g.scale(o.flip?-1:1,1);g.scale(.95,.95);if(o.recoil)g.translate(-o.recoil,0);g.lineCap='round';g.lineJoin='round';
  const sk=o.skin,dk=shade(sk,.82),lean=o.lean||0;
@@ -1417,7 +1422,7 @@ function gDance(){
  function finish(){o.done=true;const pct=Math.round(100*o.pts/o.max);
   o.res=o.failed?{title:'You injured the crowd!',lines:['The band stopped playing. The guests have formed a safety circle around you.',`Score ${pct}% before the chaos. Guests knocked over: ${o.bumps}.`],q:Math.min(.25,o.pts/o.max),up:false,pct,failed:true,money:5}
   :{title:pct>=90?'Star of the wedding!':pct>=60?'The uncles are impressed':'Enthusiastic, at least',lines:[`Score ${pct}%. Best streak ${o.bestStreak}. Guests knocked over: ${o.bumps}.`],bumps0:o.bumps===0,q:o.pts/o.max,up:pct>=75,pct,streak:o.bestStreak,money:Math.round(o.pts*2+10)};}
- o.dir=d=>{if(o.done)return;let best=null,bd=1;for(const n of notes)if(n.j===null&&n.lane===d){const e=Math.abs(n.t-o.t);if(e<bd){bd=e;best=n;}}
+ o.dir=d=>{if(o.done)return;if(notes.length&&o.t<notes[0].t-.6){o.msg='Wait for the arrows';o.mT=.6;o.mc='#b45309';return;}let best=null,bd=1;for(const n of notes)if(n.j===null&&n.lane===d){const e=Math.abs(n.t-o.t);if(e<bd){bd=e;best=n;}}
   if(!best||bd>GWd+.04){let near=false;for(const n of notes)if(n.j===null&&Math.abs(n.t-o.t)<.45)near=true;
    if(near){o.streak=0;o.naag=false;o.msg='Wrong arrow!';o.mT=.6;o.mc='#b45309';return;}bump();return;}
   if(bd>GWd){best.j='miss';o.streak=0;o.naag=false;o.msg='Off beat!';o.mT=.6;o.mc='#b45309';return;}
